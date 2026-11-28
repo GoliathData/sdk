@@ -1923,6 +1923,15 @@ export type PipelineItemTaskType =
   | 'PARENT'
   | 'TASK';
 
+/** Where a card text search looks (FindPipelineItemsInput.textContains). */
+export type PipelineItemTextField =
+  /** The live comment thread: not deleted, hidden or pinned (the pinned note is the description). */
+  | 'COMMENTS'
+  | 'DESCRIPTION'
+  /** Every LINK custom-field value. */
+  | 'LINKS'
+  | 'TITLE';
+
 export type PipelineItemType =
   | 'BUYER'
   | 'INVESTMENT'
@@ -6212,6 +6221,9 @@ export type GetPipelineItemQuery = { __typename?: 'RootQuery', pipelineItemQuery
 
 export type FindPipelineItemsQueryVariables = Exact<{
   titleContains?: InputMaybe<Scalars['String']['input']>;
+  textContains?: InputMaybe<Scalars['String']['input']>;
+  textIn?: InputMaybe<Array<PipelineItemTextField> | PipelineItemTextField>;
+  linkUrl?: InputMaybe<Scalars['String']['input']>;
   contactId?: InputMaybe<Scalars['ID']['input']>;
   contactIds?: InputMaybe<Array<Scalars['ID']['input']> | Scalars['ID']['input']>;
   pipelineId?: InputMaybe<Scalars['ID']['input']>;
@@ -6229,7 +6241,7 @@ export type FindPipelineItemsQueryVariables = Exact<{
   offset?: InputMaybe<Scalars['Int']['input']>;
 }>;
 
-export type FindPipelineItemsQuery = { __typename?: 'RootQuery', pipelineItemQuery?: { __typename?: 'PipelineItemQuery', findPipelineItems?: { __typename?: 'FindPipelineItemsResult', totalCount: number, hasMore: boolean, pipelineItems: Array<{ __typename?: 'Deal', id: string, title: string, priceCents?: any | null, priceFormatted?: string | null, closeDate?: any | null, isArchived: boolean, createdAt?: any | null, updatedAt?: any | null, lastStageChangeAt?: any | null, commissionCents?: any | null, commissionAmountCents?: any | null, commissionPercentBps?: number | null, teamSplitAmountCents?: any | null, teamSplitPercentBps?: number | null, stage?: { __typename?: 'PipelineStage', id: string, name: string, outcome?: PipelineStageOutcome | null } | null, pipeline?: { __typename?: 'Pipeline', id: string, name: string } | null, users?: Array<{ __typename?: 'User', id: string, firstName?: string | null, lastName?: string | null }> | null, contacts?: Array<{ __typename?: 'Contact', id: string, name?: string | null }> | null, taskSummary: { __typename?: 'PipelineItemTaskSummary', openTaskCount: number, openAppointmentCount: number }, customFieldValues?: Array<{ __typename?: 'PipelineItemCustomFieldValue', textValue?: string | null, dateValue?: any | null, numberValue?: number | null, dropdownSelectedValues?: Array<string> | null, pipelineItemCustomField: { __typename?: 'PipelineItemCustomField', name: string } }> | null }>, totals: { __typename?: 'FindPipelineItemsTotals', pricedPipelineItemCount: number, priceFormatted: string, averagePriceFormatted?: string | null, commissionPipelineItemCount: number, commissionFormatted: string } } | null } | null };
+export type FindPipelineItemsQuery = { __typename?: 'RootQuery', pipelineItemQuery?: { __typename?: 'PipelineItemQuery', findPipelineItems?: { __typename?: 'FindPipelineItemsResult', totalCount: number, hasMore: boolean, textMatches: Array<{ __typename?: 'PipelineItemTextMatch', pipelineItemId: string, fields: Array<PipelineItemTextField> }>, pipelineItems: Array<{ __typename?: 'Deal', id: string, title: string, priceCents?: any | null, priceFormatted?: string | null, closeDate?: any | null, isArchived: boolean, createdAt?: any | null, updatedAt?: any | null, lastStageChangeAt?: any | null, commissionCents?: any | null, commissionAmountCents?: any | null, commissionPercentBps?: number | null, teamSplitAmountCents?: any | null, teamSplitPercentBps?: number | null, stage?: { __typename?: 'PipelineStage', id: string, name: string, outcome?: PipelineStageOutcome | null } | null, pipeline?: { __typename?: 'Pipeline', id: string, name: string } | null, users?: Array<{ __typename?: 'User', id: string, firstName?: string | null, lastName?: string | null }> | null, contacts?: Array<{ __typename?: 'Contact', id: string, name?: string | null }> | null, taskSummary: { __typename?: 'PipelineItemTaskSummary', openTaskCount: number, openAppointmentCount: number }, customFieldValues?: Array<{ __typename?: 'PipelineItemCustomFieldValue', textValue?: string | null, dateValue?: any | null, numberValue?: number | null, dropdownSelectedValues?: Array<string> | null, pipelineItemCustomField: { __typename?: 'PipelineItemCustomField', name: string } }> | null }>, totals: { __typename?: 'FindPipelineItemsTotals', pricedPipelineItemCount: number, priceFormatted: string, averagePriceFormatted?: string | null, commissionPipelineItemCount: number, commissionFormatted: string } } | null } | null };
 
 export type SurveyPipelineItemsQueryVariables = Exact<{
   titleContains?: InputMaybe<Scalars['String']['input']>;
