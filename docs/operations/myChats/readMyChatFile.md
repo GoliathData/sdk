@@ -4,7 +4,7 @@
 
 query · domain `myChats` · requires the READ scope
 
-A file on one of the key owner's own chats, by its id (an attachment's id is on its message's "[Attached files: …]" line): a text file's words (CSV, TSV, JSON, text), a ZIP's listing or one file in it (`entryPath`). Any other file (an image, a PDF) answers with a `downloadUrl` that opens it for 15 minutes.
+A file on one of the key owner's own chats, or on a record's shared thread (a Workflow or employee Chat) the app's chat screen opens for them, by its id (an attachment's id is on its message's "[Attached files: …]" line): a text file's words (CSV, TSV, JSON, text), a ZIP's listing or one file in it (`entryPath`). Any other file (an image, a PDF) answers with a `downloadUrl` that opens it for 15 minutes.
 
 ## Call
 

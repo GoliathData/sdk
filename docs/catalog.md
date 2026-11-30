@@ -399,7 +399,7 @@ Full detail per operation (variables, call example, gateway notes, response shap
 ## myChats
 
 - `readMyChat` (query, READ) — A page of one of the key owner's own chats (`chatId` from searchMyChats): what was said and done in it, by turn. `fromTurn`/`toTurn` pick the turns; null reads the most recent page.
-- `readMyChatFile` (query, READ) — A file on one of the key owner's own chats, by its id (an attachment's id is on its message's "[Attached files: …]" line): a text file's words (CSV, TSV, JSON, text), a ZIP's listing or one file in it (`entryPath`). Any other file (an image, a PDF) answers with a `downloadUrl` that opens it for 15 minutes.
+- `readMyChatFile` (query, READ) — A file on one of the key owner's own chats, or on a record's shared thread (a Workflow or employee Chat) the app's chat screen opens for them, by its id (an attachment's id is on its message's "[Attached files: …]" line): a text file's words (CSV, TSV, JSON, text), a ZIP's listing or one file in it (`entryPath`). Any other file (an image, a PDF) answers with a `downloadUrl` that opens it for 15 minutes.
 - `searchMyChats` (query, READ) [max limit 50; rate-limited] — Search the key owner's own Ask Goliath chats by words or meaning ("refin" finds the refinance chat, "exact phrases", -excluded words), archived ones included: best match first, each chat with the matching passage (`snippet`). Open one with readMyChat.
 
 ## notifications
