@@ -5517,7 +5517,7 @@ export class GoliathClient extends GoliathClientCore {
     pauseWorkflow: (variables: T.PauseWorkflowMutationVariables, options?: IdempotentRequestOptions): Promise<T.PauseWorkflowMutation> =>
       this.request('pauseWorkflow', variables, options, { operationType: 'mutation' }),
     /**
-     * Pause ONE lane (a chapter of the canvas) of a Workflows v2 workflow, as its Pause does: records entering it are held, and pauseInFlightRuns=true also pauses the runs in it (false lets them finish); the rest runs on. `legId` as getWorkflowVersionLanes returns it; one the workflow has no lane for is BAD_USER_INPUT "That chapter is not part of this workflow." v2 only.
+     * Pause ONE lane of a Workflows v2 workflow, as its Pause does: records entering it are held, and pauseInFlightRuns=true also pauses the runs in it (false lets them finish); the rest runs on. `legId` as getWorkflowVersionLanes returns it; one the workflow has no lane for is BAD_USER_INPUT "That lane is not part of this workflow." v2 only.
      *
      * @remarks Requires the WRITE scope.
      *
@@ -5655,7 +5655,7 @@ export class GoliathClient extends GoliathClientCore {
     resumeWorkflow: (variables: T.ResumeWorkflowMutationVariables, options?: IdempotentRequestOptions): Promise<T.ResumeWorkflowMutation> =>
       this.request('resumeWorkflow', variables, options, { operationType: 'mutation' }),
     /**
-     * Resume ONE paused lane: its held runs continue at their step and send (under a paused workflow, with resumeWorkflow); runs paused for another reason stay paused. Asks the workflow's channels first. `legId` as getWorkflowVersionLanes returns it; one the workflow has no lane for is BAD_USER_INPUT "That chapter is not part of this workflow." v2 only.
+     * Resume ONE paused lane: its held runs continue at their step and send (under a paused workflow, with resumeWorkflow); runs paused for another reason stay paused. Asks the workflow's channels first. `legId` as getWorkflowVersionLanes returns it; one the workflow has no lane for is BAD_USER_INPUT "That lane is not part of this workflow." v2 only.
      *
      * @remarks Requires the WRITE scope.
      *
