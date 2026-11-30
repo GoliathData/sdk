@@ -4,7 +4,7 @@
 
 query · domain `callLists` · requires the READ scope
 
-The in-app link that opens a call list in the dialer, where a person presses Start: `dialPath` is a path inside the app (`/contacts?callListId=…`). Show it to the person as a button (open_url with that path). A call is placed by the person pressing Start, never from chat, and that is how dialing works, not a missing piece, so nothing is filed: have the list ready to dial and show this button. `lockedByUser` says who is dialing it right now, if anyone; an ENDED list cannot be dialed again.
+The in-app link that opens a call list in the dialer, where a person presses Start: `dialPath` is a path inside the app (`/contacts?callListId=…`). Show it to the person as a button (open_url with that path). A list's run starts when the person presses Start there; to call ONE contact now, draw the place_call card where your RENDER_COMPONENT may draw it (its Call tap places the call on their own line and answers whether it started), else point to the contact's own Call. That is how dialing works, not a missing piece, so nothing is filed. `lockedByUser` says who is dialing it right now, if anyone; an ENDED list cannot be dialed again.
 
 ## Call
 
