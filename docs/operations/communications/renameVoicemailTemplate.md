@@ -4,7 +4,7 @@
 
 mutation · domain `communications` · requires the WRITE scope
 
-Rename a voicemail drop (templateId from getCallWorkspaceSettings).
+Rename a voicemail drop (templateId from getCallWorkspaceSettings). A teammate's is org admins only.
 
 ## Call
 

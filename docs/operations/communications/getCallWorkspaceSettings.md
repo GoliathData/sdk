@@ -4,7 +4,7 @@
 
 query · domain `communications` · requires the READ scope
 
-The dialer's settings (Settings → Calls): auto-advance, the after-call actions in order, callCardFieldIds (contact custom fields shown on the call card) and callerIdTableColumnId; plus a person's voicemail drops (userId, default the key owner).
+The dialer's settings (Settings → Calls): auto-advance, the after-call actions in order, callCardFieldIds (contact custom fields shown on the call card) and callerIdTableColumnId; plus a person's voicemail drops (userId, default the key owner; a teammate's is org admins only, and is refused while the rest of the answer still comes back).
 
 ## Call
 

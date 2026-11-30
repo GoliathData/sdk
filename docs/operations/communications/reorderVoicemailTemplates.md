@@ -4,7 +4,7 @@
 
 mutation · domain `communications` · requires the WRITE scope
 
-Set the order of a person's voicemail drops: items are { id, displayOrder } for that userId.
+Set the order of a person's voicemail drops: items are { id, displayOrder } for that userId. A teammate's is org admins only.
 
 ## Call
 

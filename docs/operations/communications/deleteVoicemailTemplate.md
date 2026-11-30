@@ -4,7 +4,7 @@
 
 mutation · domain `communications` · requires the WRITE scope
 
-Delete a voicemail drop. It leaves the dialer at once and nothing restores it: the person records it again.
+Delete a voicemail drop. It leaves the dialer at once and nothing restores it: the person records it again. A teammate's is org admins only.
 
 ## Call
 
