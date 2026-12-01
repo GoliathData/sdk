@@ -60,7 +60,7 @@ Transport, retries, typed errors, and idempotency semantics are documented in th
 | `scheduledTasks` | 7 |
 | `spaces` | 54 |
 | `tasks` | 16 |
-| `team` | 33 |
+| `team` | 34 |
 | `websites` | 14 |
 | `workflows` | 82 |
 

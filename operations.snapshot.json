@@ -7215,6 +7215,19 @@
     "responseShape": "{\"teamQuery\":{\"getTeamMembersByIds\":{\"id\":true,\"firstName\":true,\"lastName\":true,\"email\":true}}}"
   },
   {
+    "operationId": "getTeamMemberActivityTimeseries",
+    "domain": "team",
+    "operationType": "query",
+    "requiredScope": "ADMIN",
+    "resultCap": null,
+    "rateLimited": true,
+    "idempotent": false,
+    "orgIdVariable": "orgId",
+    "hasAuthorize": false,
+    "variableSignature": "period:AgentAnalyticsPeriod=THIRTY_DAYS",
+    "responseShape": "{\"teamAnalyticsQuery\":{\"agentUserActivityTimeseries\":{\"asOfDate\":true,\"rows\":{\"asOfDate\":true,\"userId\":true,\"userName\":true,\"userEmail\":true,\"calls\":true,\"completedCalls\":true,\"missedCalls\":true,\"conversationCalls\":true,\"texts\":true,\"emails\":true,\"logins\":true,\"sessions\":true,\"sessionMinutes\":true}}}}"
+  },
+  {
     "operationId": "getTeamMemberCapabilities",
     "domain": "team",
     "operationType": "query",

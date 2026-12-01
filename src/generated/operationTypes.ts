@@ -7624,6 +7624,13 @@ export type GetTeamActivityTimeseriesQueryVariables = Exact<{
 
 export type GetTeamActivityTimeseriesQuery = { __typename?: 'RootQuery', teamAnalyticsQuery?: { __typename?: 'TeamAnalyticsQuery', agentTeamActivityTimeseries?: { __typename?: 'AgentTeamActivityTimeseries', asOfDate: any, rows: Array<{ __typename?: 'AgentTeamActivityTimeseriesRow', asOfDate: any, calls: number, texts: number, emails: number, tasks: number, appointments: number, activeAgents: number, newLeads: number }> } | null } | null };
 
+export type GetTeamMemberActivityTimeseriesQueryVariables = Exact<{
+  orgId: Scalars['ID']['input'];
+  period?: InputMaybe<AgentAnalyticsPeriod>;
+}>;
+
+export type GetTeamMemberActivityTimeseriesQuery = { __typename?: 'RootQuery', teamAnalyticsQuery?: { __typename?: 'TeamAnalyticsQuery', agentUserActivityTimeseries?: { __typename?: 'AgentUserActivityTimeseries', asOfDate: any, rows: Array<{ __typename?: 'AgentUserActivityDay', asOfDate: any, userId: string, userName?: string | null, userEmail?: string | null, calls: number, completedCalls: number, missedCalls: number, conversationCalls: number, texts: number, emails: number, logins: number, sessions: number, sessionMinutes: number }> } | null } | null };
+
 export type ChangeTeamMemberRoleMutationVariables = Exact<{
   organizationId: Scalars['ID']['input'];
   userId: Scalars['ID']['input'];
