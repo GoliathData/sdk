@@ -3274,6 +3274,51 @@ export type WorkflowCommChannel =
   | 'EMAIL'
   | 'TEXT';
 
+/** The causes of the line under the editor header, in the order the line is chosen. */
+export type WorkflowDiagnosisCause =
+  | 'ACCOUNT_CANT_SEND'
+  | 'BEHIND'
+  | 'NEEDS_ATTENTION'
+  | 'NOBODY_GOT_IN'
+  | 'NOT_LIVE'
+  | 'STALLED';
+
+/** A reason's one fix, as an action the app renders as a button. */
+export type WorkflowDiagnosisFixKind =
+  | 'ADD_CREDITS'
+  | 'ADD_NUMBER'
+  | 'CONNECT_INBOX'
+  | 'EDIT_STEP'
+  | 'FINISH_TEXTING_SETUP'
+  | 'MOVE_TO_NEW_VERSION'
+  | 'OPEN_SETTINGS'
+  | 'PUBLISH'
+  | 'PUBLISH_REWORDED_TEXT'
+  | 'RAISE_SPEND_LIMIT'
+  | 'RAISE_STEP_LIMIT'
+  | 'REPLACE_NUMBER'
+  | 'RESTART_PLAN'
+  | 'RESUME_LANE'
+  | 'RESUME_ONCE'
+  | 'RESUME_PEOPLE'
+  | 'RESUME_WORKFLOW'
+  | 'RETRY_STEP'
+  | 'SET_OWNER'
+  | 'SET_SENDER'
+  | 'START_PLAN'
+  | 'STOP_AND_ADD_AGAIN'
+  | 'TURN_OFF_PAUSE_EVERYTHING'
+  | 'UPDATE_BILLING'
+  | 'UPGRADE';
+
+/** Where a person in a workflow is, in the app's five words. */
+export type WorkflowDiagnosisWord =
+  | 'DONE'
+  | 'NEEDS_ATTENTION'
+  | 'REPLIED'
+  | 'SENDING'
+  | 'WAITING';
+
 export type WorkflowDomain =
   | 'APPOINTMENT'
   | 'CONTACT'
@@ -3283,6 +3328,15 @@ export type WorkflowDomain =
   | 'PIPELINE_ITEM'
   | 'PROPERTY'
   | 'SLACK';
+
+/** Why a person is Done, in six groups. */
+export type WorkflowDoneGroup =
+  | 'COULDNT_SEND'
+  | 'FINISHED'
+  | 'NOBODY_TO_SEND_TO'
+  | 'OPTED_OUT'
+  | 'SOMEONE_ELSE_TOOK_OVER'
+  | 'STOPPED';
 
 /**
  * The draft revision a publish was authorized for — the mirror of
@@ -8130,7 +8184,7 @@ export type GetWorkflowQueryVariables = Exact<{
   workflowGroupId: Scalars['ID']['input'];
 }>;
 
-export type GetWorkflowQuery = { __typename?: 'RootQuery', workflowAutomationsQuery?: { __typename?: 'WorkflowAutomationsQuery', workflowGroup?: { __typename?: 'WorkflowGroup', id: string, name: string, description?: string | null, status: WorkflowGroupStatus, channels?: Array<WorkflowCommChannel> | null, channelsAcrossVersions: Array<WorkflowCommChannel>, workflowDomain?: WorkflowDomain | null, systemCategory?: string | null, sendWindow?: any | null, folderId?: string | null, createdAt: any, updatedAt: any, archivedAt?: any | null, runsPausedWithWorkflow: number, runsParkedByPublish: number, currentVersion?: { __typename?: 'WorkflowAutomation', id: string, name: string, status: WorkflowAutomationStatus, stepKinds?: Array<string> | null, updatedAt: any } | null, pendingDraft?: { __typename?: 'WorkflowAutomation', id: string, name: string, status: WorkflowAutomationStatus, stepKinds?: Array<string> | null, updatedAt: any } | null, versions?: Array<{ __typename?: 'WorkflowAutomation', id: string, name: string, status: WorkflowAutomationStatus, publishedAt?: any | null, pausedAt?: any | null, createdAt: any, updatedAt: any }> | null, draftValidation?: { __typename?: 'WorkflowDraftValidation', isValid: boolean, errors: Array<string>, carrierRisk: Array<{ __typename?: 'WorkflowSmsCarrierRisk', nodeId: string, body: string, band: string, templateId?: string | null, isFallback: boolean }> } | null, draftSetupFindings: Array<{ __typename?: 'WorkflowSetupFinding', checkId: string, severity: WorkflowSetupFindingSeverity, nodeId?: string | null, message: string, fixHint?: string | null, fieldKey?: string | null }> } | null } | null };
+export type GetWorkflowQuery = { __typename?: 'RootQuery', workflowAutomationsQuery?: { __typename?: 'WorkflowAutomationsQuery', workflowGroup?: { __typename?: 'WorkflowGroup', id: string, name: string, description?: string | null, status: WorkflowGroupStatus, channels?: Array<WorkflowCommChannel> | null, channelsAcrossVersions: Array<WorkflowCommChannel>, workflowDomain?: WorkflowDomain | null, systemCategory?: string | null, sendWindow?: any | null, folderId?: string | null, createdAt: any, updatedAt: any, archivedAt?: any | null, runsPausedWithWorkflow: number, runsParkedByPublish: number, currentVersion?: { __typename?: 'WorkflowAutomation', id: string, name: string, status: WorkflowAutomationStatus, stepKinds?: Array<string> | null, updatedAt: any } | null, pendingDraft?: { __typename?: 'WorkflowAutomation', id: string, name: string, status: WorkflowAutomationStatus, stepKinds?: Array<string> | null, updatedAt: any } | null, versions?: Array<{ __typename?: 'WorkflowAutomation', id: string, name: string, status: WorkflowAutomationStatus, publishedAt?: any | null, pausedAt?: any | null, createdAt: any, updatedAt: any }> | null, draftValidation?: { __typename?: 'WorkflowDraftValidation', isValid: boolean, errors: Array<string>, carrierRisk: Array<{ __typename?: 'WorkflowSmsCarrierRisk', nodeId: string, body: string, band: string, templateId?: string | null, isFallback: boolean }> } | null, draftSetupFindings: Array<{ __typename?: 'WorkflowSetupFinding', checkId: string, severity: WorkflowSetupFindingSeverity, nodeId?: string | null, message: string, fixHint?: string | null, fieldKey?: string | null }> } | null, workflowDiagnosis?: { __typename?: 'WorkflowDiagnosis', versionStatus: string, line?: { __typename?: 'WorkflowDiagnosisLine', cause: WorkflowDiagnosisCause, sentence: string, count?: number | null, reason?: string | null, endsAt?: any | null, explain: string, howToFix: string, fix?: { __typename?: 'WorkflowDiagnosisFix', label: string } | null } | null, causes: Array<{ __typename?: 'WorkflowDiagnosisLine', cause: WorkflowDiagnosisCause, sentence: string }> } | null } | null };
 
 export type GetWorkflowVersionGraphQueryVariables = Exact<{
   workflowAutomationId: Scalars['ID']['input'];
@@ -8175,6 +8229,12 @@ export type GetWorkflowStatsQueryVariables = Exact<{
 }>;
 
 export type GetWorkflowStatsQuery = { __typename?: 'RootQuery', workflowAutomationsQuery?: { __typename?: 'WorkflowAutomationsQuery', workflowGroup?: { __typename?: 'WorkflowGroup', id: string, name: string, status: WorkflowGroupStatus, stats: { __typename?: 'WorkflowGroupStats', totalRuns: number, lastRunAt?: any | null, activeRuns: number, completedRuns: number, pausedRuns: number, stoppedRuns: number, failedRuns: number, messagesSent: number, replyRate?: number | null, bounceRate?: number | null, positiveReplyRate?: number | null, negativeReplyRate?: number | null, runsThatSentMessageCount: number, runsWithResponseCount: number } } | null } | null };
+
+export type GetWorkflowDiagnosisQueryVariables = Exact<{
+  workflowGroupId: Scalars['ID']['input'];
+}>;
+
+export type GetWorkflowDiagnosisQuery = { __typename?: 'RootQuery', workflowAutomationsQuery?: { __typename?: 'WorkflowAutomationsQuery', workflowDiagnosis?: { __typename?: 'WorkflowDiagnosis', workflowGroupId: string, workflowAutomationId: string, versionStatus: string, readAt: any, line?: { __typename?: 'WorkflowDiagnosisLine', cause: WorkflowDiagnosisCause, code: string, sentence: string, count?: number | null, stepId?: string | null, legId?: string | null, reason?: string | null, endsAt?: any | null, explain: string, howToFix: string, fix?: { __typename?: 'WorkflowDiagnosisFix', kind: WorkflowDiagnosisFixKind, label: string } | null } | null, causes: Array<{ __typename?: 'WorkflowDiagnosisLine', cause: WorkflowDiagnosisCause, code: string, sentence: string, count?: number | null, stepId?: string | null, legId?: string | null, endsAt?: any | null, fix?: { __typename?: 'WorkflowDiagnosisFix', kind: WorkflowDiagnosisFixKind, label: string } | null }>, lanes: Array<{ __typename?: 'WorkflowDiagnosisLane', legId: string, name?: string | null, hereNow: number, sending: number, waiting: number, needsAttention: number, paused?: { __typename?: 'WorkflowDiagnosisLanePause', at: any } | null, replied: { __typename?: 'WorkflowDiagnosisWindowCount', last30Days: number }, done: Array<{ __typename?: 'WorkflowDiagnosisDoneCount', group: WorkflowDoneGroup, last30Days: number }> }>, steps: Array<{ __typename?: 'WorkflowDiagnosisStep', stepId: string, legId: string, label?: string | null, hereNow: number, sending: number, waiting: number, needsAttention: number, overdue: number, behind: number, reasons: Array<{ __typename?: 'WorkflowDiagnosisReasonGroup', code: string, word: WorkflowDiagnosisWord, doneGroup?: WorkflowDoneGroup | null, sentence: string, count: number, until?: any | null, fix?: { __typename?: 'WorkflowDiagnosisFix', kind: WorkflowDiagnosisFixKind, label: string } | null }> }>, starts: Array<{ __typename?: 'WorkflowDiagnosisStart', legId: string, wayInId?: string | null, letIn: { __typename?: 'WorkflowDiagnosisLetIn', last7Days: number, last30Days: number }, turnedAway: Array<{ __typename?: 'WorkflowDiagnosisTurnedAway', code: string, sentence: string, last7Days: number, last30Days: number, fix?: { __typename?: 'WorkflowDiagnosisFix', kind: WorkflowDiagnosisFixKind, label: string } | null }> }> } | null } | null };
 
 export type GetWorkflowVersionStatsQueryVariables = Exact<{
   workflowAutomationId: Scalars['ID']['input'];

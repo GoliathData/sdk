@@ -7966,7 +7966,20 @@
     "orgIdVariable": null,
     "hasAuthorize": false,
     "variableSignature": "workflowGroupId:ID!",
-    "responseShape": "{\"workflowAutomationsQuery\":{\"workflowGroup\":{\"id\":true,\"name\":true,\"description\":true,\"status\":true,\"channels\":true,\"channelsAcrossVersions\":true,\"workflowDomain\":true,\"systemCategory\":true,\"sendWindow\":true,\"folderId\":true,\"createdAt\":true,\"updatedAt\":true,\"archivedAt\":true,\"currentVersion\":{\"id\":true,\"name\":true,\"status\":true,\"stepKinds\":true,\"updatedAt\":true},\"pendingDraft\":{\"id\":true,\"name\":true,\"status\":true,\"stepKinds\":true,\"updatedAt\":true},\"versions\":{\"id\":true,\"name\":true,\"status\":true,\"publishedAt\":true,\"pausedAt\":true,\"createdAt\":true,\"updatedAt\":true},\"draftValidation\":{\"isValid\":true,\"errors\":true,\"carrierRisk\":{\"nodeId\":true,\"body\":true,\"band\":true,\"templateId\":true,\"isFallback\":true}},\"draftSetupFindings\":{\"checkId\":true,\"severity\":true,\"nodeId\":true,\"message\":true,\"fixHint\":true,\"fieldKey\":true},\"runsPausedWithWorkflow\":true,\"runsParkedByPublish\":true}}}"
+    "responseShape": "{\"workflowAutomationsQuery\":{\"workflowGroup\":{\"id\":true,\"name\":true,\"description\":true,\"status\":true,\"channels\":true,\"channelsAcrossVersions\":true,\"workflowDomain\":true,\"systemCategory\":true,\"sendWindow\":true,\"folderId\":true,\"createdAt\":true,\"updatedAt\":true,\"archivedAt\":true,\"currentVersion\":{\"id\":true,\"name\":true,\"status\":true,\"stepKinds\":true,\"updatedAt\":true},\"pendingDraft\":{\"id\":true,\"name\":true,\"status\":true,\"stepKinds\":true,\"updatedAt\":true},\"versions\":{\"id\":true,\"name\":true,\"status\":true,\"publishedAt\":true,\"pausedAt\":true,\"createdAt\":true,\"updatedAt\":true},\"draftValidation\":{\"isValid\":true,\"errors\":true,\"carrierRisk\":{\"nodeId\":true,\"body\":true,\"band\":true,\"templateId\":true,\"isFallback\":true}},\"draftSetupFindings\":{\"checkId\":true,\"severity\":true,\"nodeId\":true,\"message\":true,\"fixHint\":true,\"fieldKey\":true},\"runsPausedWithWorkflow\":true,\"runsParkedByPublish\":true},\"workflowDiagnosis\":{\"versionStatus\":true,\"line\":{\"cause\":true,\"sentence\":true,\"count\":true,\"reason\":true,\"fix\":{\"label\":true},\"endsAt\":true,\"explain\":true,\"howToFix\":true},\"causes\":{\"cause\":true,\"sentence\":true}}}}"
+  },
+  {
+    "operationId": "getWorkflowDiagnosis",
+    "domain": "workflows",
+    "operationType": "query",
+    "requiredScope": "READ",
+    "resultCap": null,
+    "rateLimited": false,
+    "idempotent": false,
+    "orgIdVariable": null,
+    "hasAuthorize": false,
+    "variableSignature": "workflowGroupId:ID!",
+    "responseShape": "{\"workflowAutomationsQuery\":{\"workflowDiagnosis\":{\"workflowGroupId\":true,\"workflowAutomationId\":true,\"versionStatus\":true,\"readAt\":true,\"line\":{\"cause\":true,\"code\":true,\"sentence\":true,\"count\":true,\"stepId\":true,\"legId\":true,\"reason\":true,\"fix\":{\"kind\":true,\"label\":true},\"endsAt\":true,\"explain\":true,\"howToFix\":true},\"causes\":{\"cause\":true,\"code\":true,\"sentence\":true,\"count\":true,\"stepId\":true,\"legId\":true,\"fix\":{\"kind\":true,\"label\":true},\"endsAt\":true},\"lanes\":{\"legId\":true,\"name\":true,\"paused\":{\"at\":true},\"hereNow\":true,\"sending\":true,\"waiting\":true,\"needsAttention\":true,\"replied\":{\"last30Days\":true},\"done\":{\"group\":true,\"last30Days\":true}},\"steps\":{\"stepId\":true,\"legId\":true,\"label\":true,\"hereNow\":true,\"sending\":true,\"waiting\":true,\"needsAttention\":true,\"overdue\":true,\"behind\":true,\"reasons\":{\"code\":true,\"word\":true,\"doneGroup\":true,\"sentence\":true,\"count\":true,\"until\":true,\"fix\":{\"kind\":true,\"label\":true}}},\"starts\":{\"legId\":true,\"wayInId\":true,\"letIn\":{\"last7Days\":true,\"last30Days\":true},\"turnedAway\":{\"code\":true,\"sentence\":true,\"last7Days\":true,\"last30Days\":true,\"fix\":{\"kind\":true,\"label\":true}}}}}}"
   },
   {
     "operationId": "getWorkflowStats",
