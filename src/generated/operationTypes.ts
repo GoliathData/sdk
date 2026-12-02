@@ -1890,7 +1890,8 @@ export type PipelineItemMutationInput = {
   customFieldValues?: InputMaybe<Array<PipelineItemCustomFieldValueInput>>;
   description?: InputMaybe<Scalars['String']['input']>;
   fileIds?: InputMaybe<Array<Scalars['ID']['input']>>;
-  order?: InputMaybe<Scalars['Int']['input']>;
+  /** A board position, as the board's drag writes it: between two cards is a fraction. */
+  order?: InputMaybe<Scalars['Float']['input']>;
   participantSplits?: InputMaybe<Array<PipelineItemParticipantSplitInput>>;
   priceCents?: InputMaybe<Scalars['BigInt']['input']>;
   propertyIds?: InputMaybe<Array<Scalars['ID']['input']>>;
