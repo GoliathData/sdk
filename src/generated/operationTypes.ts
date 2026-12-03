@@ -1036,6 +1036,7 @@ export type DeleteWorkflowTableInput = {
 export type DependencyImpactGroupKind =
   | 'ACTION_SUGGESTION'
   | 'AGENT_CONFIG'
+  | 'AI_LISTS'
   | 'ASSIGNMENT_POLICY'
   | 'AUTOMATION_TRIGGER'
   | 'BULK_TASK'
@@ -1655,6 +1656,8 @@ export type ManualSkipTraceRequestInput = {
   city?: InputMaybe<Scalars['String']['input']>;
   line1?: InputMaybe<Scalars['String']['input']>;
   line2?: InputMaybe<Scalars['String']['input']>;
+  /** Why the person is ordering this trace, shown back when it is done (at most 500 characters; trimmed, empty is none). */
+  note?: InputMaybe<Scalars['String']['input']>;
   ownerFirstName?: InputMaybe<Scalars['String']['input']>;
   ownerFullName?: InputMaybe<Scalars['String']['input']>;
   ownerLastName?: InputMaybe<Scalars['String']['input']>;
