@@ -27140,6 +27140,34 @@
       }
     },
     {
+      "operationId": "bulkStopWorkflowRuns",
+      "domain": "workflows",
+      "operationType": "mutation",
+      "requiredScope": "WRITE",
+      "description": "Permanently stop many runs at once by explicit id (cap 500): PENDING, RUNNING or PAUSED (terminal: a stopped run cannot be resumed), cancelling their queued sends. Ids that already finished or are not visible to you are counted in skippedCount, not errored; so are campaign-owned runs and runs being moved between workflow engines, which may still be unfinished.",
+      "resultCap": null,
+      "rateLimited": false,
+      "idempotent": true,
+      "orgIdVariable": null,
+      "hasAuthorize": false,
+      "variables": [
+        {
+          "name": "workflowAutomationRunIds",
+          "type": "[ID!]!",
+          "required": true,
+          "defaultValue": null
+        }
+      ],
+      "responseShape": {
+        "workflowAutomationsMutation": {
+          "bulkStopWorkflowRuns": {
+            "transitionedCount": true,
+            "skippedCount": true
+          }
+        }
+      }
+    },
+    {
       "operationId": "createContentTemplate",
       "domain": "workflows",
       "operationType": "mutation",

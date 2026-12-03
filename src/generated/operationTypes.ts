@@ -8431,6 +8431,12 @@ export type BulkResumeWorkflowRunsMutationVariables = Exact<{
 
 export type BulkResumeWorkflowRunsMutation = { __typename?: 'RootMutation', workflowAutomationsMutation?: { __typename?: 'WorkflowAutomationsMutation', bulkResumeWorkflowRuns?: { __typename?: 'BulkWorkflowRunActionResult', transitionedCount: number, skippedCount: number } | null } | null };
 
+export type BulkStopWorkflowRunsMutationVariables = Exact<{
+  workflowAutomationRunIds: Array<Scalars['ID']['input']> | Scalars['ID']['input'];
+}>;
+
+export type BulkStopWorkflowRunsMutation = { __typename?: 'RootMutation', workflowAutomationsMutation?: { __typename?: 'WorkflowAutomationsMutation', bulkStopWorkflowRuns?: { __typename?: 'BulkWorkflowRunActionResult', transitionedCount: number, skippedCount: number } | null } | null };
+
 export type SetSkipTraceDailyCapMutationVariables = Exact<{
   dailyCap: Scalars['Int']['input'];
 }>;

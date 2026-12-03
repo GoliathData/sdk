@@ -5155,6 +5155,15 @@ export class GoliathClient extends GoliathClientCore {
     bulkResumeWorkflowRuns: (variables: T.BulkResumeWorkflowRunsMutationVariables, options?: IdempotentRequestOptions): Promise<T.BulkResumeWorkflowRunsMutation> =>
       this.request('bulkResumeWorkflowRuns', variables, options, { operationType: 'mutation' }),
     /**
+     * Permanently stop many runs at once by explicit id (cap 500): PENDING, RUNNING or PAUSED (terminal: a stopped run cannot be resumed), cancelling their queued sends. Ids that already finished or are not visible to you are counted in skippedCount, not errored; so are campaign-owned runs and runs being moved between workflow engines, which may still be unfinished.
+     *
+     * @remarks Requires the WRITE scope.
+     *
+     * Idempotent: pass `options.idempotencyKey` to make retries safe.
+     */
+    bulkStopWorkflowRuns: (variables: T.BulkStopWorkflowRunsMutationVariables, options?: IdempotentRequestOptions): Promise<T.BulkStopWorkflowRunsMutation> =>
+      this.request('bulkStopWorkflowRuns', variables, options, { operationType: 'mutation' }),
+    /**
      * Create a reusable template. type is EMAIL | SMS | NOTE | TASK | TASK_SET. The nested input carries name, bodyContent (merge fields and [a|b] spintax allowed) and subjectContent (email only). Its merge fields are the vocabulary of WHATEVER NODE renders it, since a template has no domain of its own: from a CONTACT node or applyTaskTemplate, the CONTACT vocabulary listed under updateWorkflowGraph ({{firstName}}, {{contactPropertyAddress}}, {{userFirstName}}, …); from an APPOINTMENT text node, that PLUS the appointment fields ({{appointmentStartTime}}, …). Quote merge fields to the person as [First name], not raw keys, unless they check spelling. Keys match EXACTLY and case-sensitively, with no dotted or snake_case form: {{merge_fields}} and {{contact.firstName}} send the literal braces. TASK (the checklist/SOP step under Automations → Templates) takes input.taskConfig; bodyContent holds the task description and the due date is RELATIVE, resolved when applied. TASK_SET is a whole SOP: bodyContent "", no taskConfig, and input.taskSetSteps of 1–25 steps (their rules are on the input shape), applied in one call with applyTaskSet.
      *
      * @remarks Requires the WRITE scope.

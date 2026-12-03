@@ -7709,6 +7709,19 @@
     "responseShape": "{\"workflowAutomationsMutation\":{\"bulkResumeWorkflowRuns\":{\"transitionedCount\":true,\"skippedCount\":true}}}"
   },
   {
+    "operationId": "bulkStopWorkflowRuns",
+    "domain": "workflows",
+    "operationType": "mutation",
+    "requiredScope": "WRITE",
+    "resultCap": null,
+    "rateLimited": false,
+    "idempotent": true,
+    "orgIdVariable": null,
+    "hasAuthorize": false,
+    "variableSignature": "workflowAutomationRunIds:[ID!]!",
+    "responseShape": "{\"workflowAutomationsMutation\":{\"bulkStopWorkflowRuns\":{\"transitionedCount\":true,\"skippedCount\":true}}}"
+  },
+  {
     "operationId": "createContentTemplate",
     "domain": "workflows",
     "operationType": "mutation",

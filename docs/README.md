@@ -62,7 +62,7 @@ Transport, retries, typed errors, and idempotency semantics are documented in th
 | `tasks` | 16 |
 | `team` | 34 |
 | `websites` | 14 |
-| `workflows` | 83 |
+| `workflows` | 84 |
 
 ## Live catalog (needs an API key)
 
