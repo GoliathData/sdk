@@ -2515,6 +2515,18 @@ export type SkipTraceStatus =
   | 'PROCESSING'
   | 'RECORDS_FOUND';
 
+/** Why an AI-employee run skips a selected contact. */
+export type SkippedRunContactReason =
+  /** The contact asked never to be contacted. */
+  | 'DO_NOT_CONTACT'
+  /** Deleted, or not in this organization. */
+  | 'NOT_FOUND'
+  /**
+   * The contact's Reply stops AI outreach now (Not interested, Wrong person; a Not now Reply still lets a schedule run).
+   * Turning AI back on for the contact (its AI switch) lets employees run on it again.
+   */
+  | 'REPLY_STOPPED';
+
 /** SMS_STOP: texted STOP. SMS_REPLY_OPT_OUT: asked to stop in other words. CARRIER: carrier-reported. MANUAL: a teammate blocked it. */
 export type SmsOptOutSource =
   | 'CARRIER'
@@ -5432,7 +5444,7 @@ export type RunEmployeesOnContactsMutationVariables = Exact<{
   schedule?: InputMaybe<BulkAiEmployeeScheduleInput>;
 }>;
 
-export type RunEmployeesOnContactsMutation = { __typename?: 'RootMutation', contactMutation?: { __typename?: 'ContactMutation', createBulkTriggerAgentSessionTask?: { __typename?: 'ContactsBulkActionResponse', bulkTaskId?: string | null } | null } | null };
+export type RunEmployeesOnContactsMutation = { __typename?: 'RootMutation', contactMutation?: { __typename?: 'ContactMutation', createBulkTriggerAgentSessionTask?: { __typename?: 'ContactsBulkActionResponse', bulkTaskId?: string | null, skippedContacts?: Array<{ __typename?: 'SkippedRunContact', contactId: string, reason: SkippedRunContactReason }> | null } | null } | null };
 
 export type RemoveEmployeesFromContactsMutationVariables = Exact<{
   employeeIds: Array<Scalars['ID']['input']> | Scalars['ID']['input'];

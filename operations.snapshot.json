@@ -3533,7 +3533,7 @@
     "orgIdVariable": null,
     "hasAuthorize": true,
     "variableSignature": "employeeIds:[ID!]!,contactIds:[String!]!,message:String,runNow:Boolean=true,schedule:BulkAiEmployeeScheduleInput",
-    "responseShape": "{\"contactMutation\":{\"createBulkTriggerAgentSessionTask\":{\"bulkTaskId\":true}}}"
+    "responseShape": "{\"contactMutation\":{\"createBulkTriggerAgentSessionTask\":{\"bulkTaskId\":true,\"skippedContacts\":{\"contactId\":true,\"reason\":true}}}}"
   },
   {
     "operationId": "setEmployeeCallTransfers",
