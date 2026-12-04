@@ -4,7 +4,7 @@
 
 query · domain `phoneNumbers` · requires the READ scope
 
-The org's bulk-dialing rotation: each line (id, number, label), its calls today against its daily limit and restUntil, and the day's room.
+The org's bulk-dialing rotation: each line (id, number, label), its calls today against today's daily limit and restUntil, and the day's room. A line's dailyLimit is a warm-up ramp, never a fixed cap: 30, 60, 90, 120 calls a day, a step up each Eastern day it dials at least 10% of that day's limit, the last a ceiling; 30 days without a call starts it over. The limit is soft: when no line has room, the least-used line still dials. More lines add room sooner; none of this is a setting.
 
 ## Call
 
