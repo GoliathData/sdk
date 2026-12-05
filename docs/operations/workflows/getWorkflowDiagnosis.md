@@ -39,6 +39,7 @@ The field tree of the exact selection set the gateway executes (leaf → `true`)
         "sentence": true,
         "count": true,
         "stepId": true,
+        "laneId": true,
         "legId": true,
         "reason": true,
         "fix": {
@@ -55,6 +56,7 @@ The field tree of the exact selection set the gateway executes (leaf → `true`)
         "sentence": true,
         "count": true,
         "stepId": true,
+        "laneId": true,
         "legId": true,
         "fix": {
           "kind": true,
@@ -63,6 +65,7 @@ The field tree of the exact selection set the gateway executes (leaf → `true`)
         "endsAt": true
       },
       "lanes": {
+        "laneId": true,
         "legId": true,
         "name": true,
         "paused": {
@@ -82,6 +85,7 @@ The field tree of the exact selection set the gateway executes (leaf → `true`)
       },
       "steps": {
         "stepId": true,
+        "laneId": true,
         "legId": true,
         "label": true,
         "hereNow": true,
@@ -104,6 +108,7 @@ The field tree of the exact selection set the gateway executes (leaf → `true`)
         }
       },
       "starts": {
+        "laneId": true,
         "legId": true,
         "wayInId": true,
         "letIn": {

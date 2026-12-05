@@ -7992,7 +7992,7 @@
     "orgIdVariable": null,
     "hasAuthorize": false,
     "variableSignature": "workflowGroupId:ID!",
-    "responseShape": "{\"workflowAutomationsQuery\":{\"workflowDiagnosis\":{\"workflowGroupId\":true,\"workflowAutomationId\":true,\"versionStatus\":true,\"readAt\":true,\"line\":{\"cause\":true,\"code\":true,\"sentence\":true,\"count\":true,\"stepId\":true,\"legId\":true,\"reason\":true,\"fix\":{\"kind\":true,\"label\":true},\"endsAt\":true,\"explain\":true,\"howToFix\":true},\"causes\":{\"cause\":true,\"code\":true,\"sentence\":true,\"count\":true,\"stepId\":true,\"legId\":true,\"fix\":{\"kind\":true,\"label\":true},\"endsAt\":true},\"lanes\":{\"legId\":true,\"name\":true,\"paused\":{\"at\":true},\"hereNow\":true,\"sending\":true,\"waiting\":true,\"needsAttention\":true,\"replied\":{\"last30Days\":true},\"done\":{\"group\":true,\"last30Days\":true}},\"steps\":{\"stepId\":true,\"legId\":true,\"label\":true,\"hereNow\":true,\"sending\":true,\"waiting\":true,\"needsAttention\":true,\"overdue\":true,\"behind\":true,\"reasons\":{\"code\":true,\"word\":true,\"doneGroup\":true,\"sentence\":true,\"count\":true,\"until\":true,\"fix\":{\"kind\":true,\"label\":true}}},\"starts\":{\"legId\":true,\"wayInId\":true,\"letIn\":{\"last7Days\":true,\"last30Days\":true},\"turnedAway\":{\"code\":true,\"sentence\":true,\"last7Days\":true,\"last30Days\":true,\"fix\":{\"kind\":true,\"label\":true}}}}}}"
+    "responseShape": "{\"workflowAutomationsQuery\":{\"workflowDiagnosis\":{\"workflowGroupId\":true,\"workflowAutomationId\":true,\"versionStatus\":true,\"readAt\":true,\"line\":{\"cause\":true,\"code\":true,\"sentence\":true,\"count\":true,\"stepId\":true,\"laneId\":true,\"legId\":true,\"reason\":true,\"fix\":{\"kind\":true,\"label\":true},\"endsAt\":true,\"explain\":true,\"howToFix\":true},\"causes\":{\"cause\":true,\"code\":true,\"sentence\":true,\"count\":true,\"stepId\":true,\"laneId\":true,\"legId\":true,\"fix\":{\"kind\":true,\"label\":true},\"endsAt\":true},\"lanes\":{\"laneId\":true,\"legId\":true,\"name\":true,\"paused\":{\"at\":true},\"hereNow\":true,\"sending\":true,\"waiting\":true,\"needsAttention\":true,\"replied\":{\"last30Days\":true},\"done\":{\"group\":true,\"last30Days\":true}},\"steps\":{\"stepId\":true,\"laneId\":true,\"legId\":true,\"label\":true,\"hereNow\":true,\"sending\":true,\"waiting\":true,\"needsAttention\":true,\"overdue\":true,\"behind\":true,\"reasons\":{\"code\":true,\"word\":true,\"doneGroup\":true,\"sentence\":true,\"count\":true,\"until\":true,\"fix\":{\"kind\":true,\"label\":true}}},\"starts\":{\"laneId\":true,\"legId\":true,\"wayInId\":true,\"letIn\":{\"last7Days\":true,\"last30Days\":true},\"turnedAway\":{\"code\":true,\"sentence\":true,\"last7Days\":true,\"last30Days\":true,\"fix\":{\"kind\":true,\"label\":true}}}}}}"
   },
   {
     "operationId": "getWorkflowStats",
@@ -8057,7 +8057,7 @@
     "orgIdVariable": null,
     "hasAuthorize": true,
     "variableSignature": "workflowAutomationId:ID!",
-    "responseShape": "{\"workflowAutomationsQuery\":{\"workflowAutomationLanes\":{\"workflowGroupId\":true,\"lanes\":true,\"readOnlyNodeIds\":true,\"updatedAt\":true,\"createdAt\":true,\"lanePauses\":{\"legId\":true,\"pausedAt\":true}}}}"
+    "responseShape": "{\"workflowAutomationsQuery\":{\"workflowAutomationLanes\":{\"workflowGroupId\":true,\"lanes\":true,\"readOnlyNodeIds\":true,\"updatedAt\":true,\"createdAt\":true,\"lanePauses\":{\"laneId\":true,\"legId\":true,\"pausedAt\":true}}}}"
   },
   {
     "operationId": "getWorkflowVersionStats",
@@ -8329,7 +8329,7 @@
     "idempotent": true,
     "orgIdVariable": null,
     "hasAuthorize": false,
-    "variableSignature": "workflowGroupId:ID!,legId:ID!,pauseInFlightRuns:Boolean!",
+    "variableSignature": "workflowGroupId:ID!,laneId:ID,legId:ID,pauseInFlightRuns:Boolean!",
     "responseShape": "{\"workflowAutomationsMutation\":{\"pauseWorkflowLane\":{\"id\":true,\"name\":true,\"status\":true}}}"
   },
   {
@@ -8537,7 +8537,7 @@
     "idempotent": true,
     "orgIdVariable": null,
     "hasAuthorize": false,
-    "variableSignature": "workflowGroupId:ID!,legId:ID!",
+    "variableSignature": "workflowGroupId:ID!,laneId:ID,legId:ID",
     "responseShape": "{\"workflowAutomationsMutation\":{\"resumeWorkflowLane\":{\"id\":true,\"name\":true,\"status\":true}}}"
   },
   {

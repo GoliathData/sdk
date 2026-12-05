@@ -4,12 +4,12 @@
 
 mutation · domain `workflows` · requires the WRITE scope
 
-Resume ONE paused lane: its held runs continue at their step and send (under a paused workflow, with resumeWorkflow); runs paused for another reason stay paused. Asks the workflow's channels first. `legId` as getWorkflowVersionLanes returns it; one the workflow has no lane for is BAD_USER_INPUT "That lane is not part of this workflow." v2 only.
+Resume ONE paused lane: its held runs continue at their step and send (under a paused workflow, with resumeWorkflow); runs paused for another reason stay paused. Asks the workflow's channels first. the lane's `legId` as getWorkflowVersionLanes returns it, sent as `laneId` (its new name) or `legId`; one the workflow has no lane for is BAD_USER_INPUT "That lane is not part of this workflow." v2 only.
 
 ## Call
 
 ```ts
-const result = await client.workflows.resumeWorkflowLane({ workflowGroupId: '<id>', legId: '<id>' }, { idempotencyKey: crypto.randomUUID() })
+const result = await client.workflows.resumeWorkflowLane({ workflowGroupId: '<id>' }, { idempotencyKey: crypto.randomUUID() })
 // → Promise<ResumeWorkflowLaneMutation>
 ```
 
@@ -20,7 +20,8 @@ const result = await client.workflows.resumeWorkflowLane({ workflowGroupId: '<id
 | Name | Type | Required | Default |
 |---|---|---|---|
 | `workflowGroupId` | `ID!` | yes | — |
-| `legId` | `ID!` | yes | — |
+| `laneId` | `ID` | no | — |
+| `legId` | `ID` | no | — |
 
 ## Gateway notes
 

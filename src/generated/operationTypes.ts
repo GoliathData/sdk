@@ -8211,7 +8211,7 @@ export type GetWorkflowVersionLanesQueryVariables = Exact<{
   workflowAutomationId: Scalars['ID']['input'];
 }>;
 
-export type GetWorkflowVersionLanesQuery = { __typename?: 'RootQuery', workflowAutomationsQuery?: { __typename?: 'WorkflowAutomationsQuery', workflowAutomationLanes?: { __typename?: 'WorkflowLanesSnapshot', workflowGroupId: string, lanes: any, readOnlyNodeIds: Array<string>, updatedAt: any, createdAt: any, lanePauses: Array<{ __typename?: 'WorkflowLanePause', legId: string, pausedAt: any }> } | null } | null };
+export type GetWorkflowVersionLanesQuery = { __typename?: 'RootQuery', workflowAutomationsQuery?: { __typename?: 'WorkflowAutomationsQuery', workflowAutomationLanes?: { __typename?: 'WorkflowLanesSnapshot', workflowGroupId: string, lanes: any, readOnlyNodeIds: Array<string>, updatedAt: any, createdAt: any, lanePauses: Array<{ __typename?: 'WorkflowLanePause', laneId: string, legId: string, pausedAt: any }> } | null } | null };
 
 export type ListWorkflowRunsQueryVariables = Exact<{
   workflowAutomationId: Scalars['ID']['input'];
@@ -8249,7 +8249,7 @@ export type GetWorkflowDiagnosisQueryVariables = Exact<{
   workflowGroupId: Scalars['ID']['input'];
 }>;
 
-export type GetWorkflowDiagnosisQuery = { __typename?: 'RootQuery', workflowAutomationsQuery?: { __typename?: 'WorkflowAutomationsQuery', workflowDiagnosis?: { __typename?: 'WorkflowDiagnosis', workflowGroupId: string, workflowAutomationId: string, versionStatus: string, readAt: any, line?: { __typename?: 'WorkflowDiagnosisLine', cause: WorkflowDiagnosisCause, code: string, sentence: string, count?: number | null, stepId?: string | null, legId?: string | null, reason?: string | null, endsAt?: any | null, explain: string, howToFix: string, fix?: { __typename?: 'WorkflowDiagnosisFix', kind: WorkflowDiagnosisFixKind, label: string } | null } | null, causes: Array<{ __typename?: 'WorkflowDiagnosisLine', cause: WorkflowDiagnosisCause, code: string, sentence: string, count?: number | null, stepId?: string | null, legId?: string | null, endsAt?: any | null, fix?: { __typename?: 'WorkflowDiagnosisFix', kind: WorkflowDiagnosisFixKind, label: string } | null }>, lanes: Array<{ __typename?: 'WorkflowDiagnosisLane', legId: string, name?: string | null, hereNow: number, sending: number, waiting: number, needsAttention: number, paused?: { __typename?: 'WorkflowDiagnosisLanePause', at: any } | null, replied: { __typename?: 'WorkflowDiagnosisWindowCount', last30Days: number }, done: Array<{ __typename?: 'WorkflowDiagnosisDoneCount', group: WorkflowDoneGroup, last30Days: number }> }>, steps: Array<{ __typename?: 'WorkflowDiagnosisStep', stepId: string, legId: string, label?: string | null, hereNow: number, sending: number, waiting: number, needsAttention: number, overdue: number, behind: number, reasons: Array<{ __typename?: 'WorkflowDiagnosisReasonGroup', code: string, word: WorkflowDiagnosisWord, doneGroup?: WorkflowDoneGroup | null, sentence: string, count: number, until?: any | null, fix?: { __typename?: 'WorkflowDiagnosisFix', kind: WorkflowDiagnosisFixKind, label: string } | null }> }>, starts: Array<{ __typename?: 'WorkflowDiagnosisStart', legId: string, wayInId?: string | null, letIn: { __typename?: 'WorkflowDiagnosisLetIn', last7Days: number, last30Days: number }, turnedAway: Array<{ __typename?: 'WorkflowDiagnosisTurnedAway', code: string, sentence: string, last7Days: number, last30Days: number, fix?: { __typename?: 'WorkflowDiagnosisFix', kind: WorkflowDiagnosisFixKind, label: string } | null }> }> } | null } | null };
+export type GetWorkflowDiagnosisQuery = { __typename?: 'RootQuery', workflowAutomationsQuery?: { __typename?: 'WorkflowAutomationsQuery', workflowDiagnosis?: { __typename?: 'WorkflowDiagnosis', workflowGroupId: string, workflowAutomationId: string, versionStatus: string, readAt: any, line?: { __typename?: 'WorkflowDiagnosisLine', cause: WorkflowDiagnosisCause, code: string, sentence: string, count?: number | null, stepId?: string | null, laneId?: string | null, legId?: string | null, reason?: string | null, endsAt?: any | null, explain: string, howToFix: string, fix?: { __typename?: 'WorkflowDiagnosisFix', kind: WorkflowDiagnosisFixKind, label: string } | null } | null, causes: Array<{ __typename?: 'WorkflowDiagnosisLine', cause: WorkflowDiagnosisCause, code: string, sentence: string, count?: number | null, stepId?: string | null, laneId?: string | null, legId?: string | null, endsAt?: any | null, fix?: { __typename?: 'WorkflowDiagnosisFix', kind: WorkflowDiagnosisFixKind, label: string } | null }>, lanes: Array<{ __typename?: 'WorkflowDiagnosisLane', laneId: string, legId: string, name?: string | null, hereNow: number, sending: number, waiting: number, needsAttention: number, paused?: { __typename?: 'WorkflowDiagnosisLanePause', at: any } | null, replied: { __typename?: 'WorkflowDiagnosisWindowCount', last30Days: number }, done: Array<{ __typename?: 'WorkflowDiagnosisDoneCount', group: WorkflowDoneGroup, last30Days: number }> }>, steps: Array<{ __typename?: 'WorkflowDiagnosisStep', stepId: string, laneId: string, legId: string, label?: string | null, hereNow: number, sending: number, waiting: number, needsAttention: number, overdue: number, behind: number, reasons: Array<{ __typename?: 'WorkflowDiagnosisReasonGroup', code: string, word: WorkflowDiagnosisWord, doneGroup?: WorkflowDoneGroup | null, sentence: string, count: number, until?: any | null, fix?: { __typename?: 'WorkflowDiagnosisFix', kind: WorkflowDiagnosisFixKind, label: string } | null }> }>, starts: Array<{ __typename?: 'WorkflowDiagnosisStart', laneId: string, legId: string, wayInId?: string | null, letIn: { __typename?: 'WorkflowDiagnosisLetIn', last7Days: number, last30Days: number }, turnedAway: Array<{ __typename?: 'WorkflowDiagnosisTurnedAway', code: string, sentence: string, last7Days: number, last30Days: number, fix?: { __typename?: 'WorkflowDiagnosisFix', kind: WorkflowDiagnosisFixKind, label: string } | null }> }> } | null } | null };
 
 export type GetWorkflowVersionStatsQueryVariables = Exact<{
   workflowAutomationId: Scalars['ID']['input'];
@@ -8352,7 +8352,8 @@ export type UpdateWorkflowSendWindowMutation = { __typename?: 'RootMutation', wo
 
 export type PauseWorkflowLaneMutationVariables = Exact<{
   workflowGroupId: Scalars['ID']['input'];
-  legId: Scalars['ID']['input'];
+  laneId?: InputMaybe<Scalars['ID']['input']>;
+  legId?: InputMaybe<Scalars['ID']['input']>;
   pauseInFlightRuns: Scalars['Boolean']['input'];
 }>;
 
@@ -8360,7 +8361,8 @@ export type PauseWorkflowLaneMutation = { __typename?: 'RootMutation', workflowA
 
 export type ResumeWorkflowLaneMutationVariables = Exact<{
   workflowGroupId: Scalars['ID']['input'];
-  legId: Scalars['ID']['input'];
+  laneId?: InputMaybe<Scalars['ID']['input']>;
+  legId?: InputMaybe<Scalars['ID']['input']>;
 }>;
 
 export type ResumeWorkflowLaneMutation = { __typename?: 'RootMutation', workflowAutomationsMutation?: { __typename?: 'WorkflowAutomationsMutation', resumeWorkflowLane?: { __typename?: 'WorkflowGroup', id: string, name: string, status: WorkflowGroupStatus } | null } | null };

@@ -4,12 +4,12 @@
 
 mutation · domain `workflows` · requires the WRITE scope
 
-Pause ONE lane of a Workflows v2 workflow, as its Pause does: records entering it are held, and pauseInFlightRuns=true also pauses the runs in it (false lets them finish); the rest runs on. `legId` as getWorkflowVersionLanes returns it; one the workflow has no lane for is BAD_USER_INPUT "That lane is not part of this workflow." v2 only.
+Pause ONE lane of a Workflows v2 workflow, as its Pause does: records entering it are held, and pauseInFlightRuns=true also pauses the runs in it (false lets them finish); the rest runs on. the lane's `legId` as getWorkflowVersionLanes returns it, sent as `laneId` (its new name) or `legId`; one the workflow has no lane for is BAD_USER_INPUT "That lane is not part of this workflow." v2 only.
 
 ## Call
 
 ```ts
-const result = await client.workflows.pauseWorkflowLane({ workflowGroupId: '<id>', legId: '<id>', pauseInFlightRuns: false }, { idempotencyKey: crypto.randomUUID() })
+const result = await client.workflows.pauseWorkflowLane({ workflowGroupId: '<id>', pauseInFlightRuns: false }, { idempotencyKey: crypto.randomUUID() })
 // → Promise<PauseWorkflowLaneMutation>
 ```
 
@@ -20,7 +20,8 @@ const result = await client.workflows.pauseWorkflowLane({ workflowGroupId: '<id>
 | Name | Type | Required | Default |
 |---|---|---|---|
 | `workflowGroupId` | `ID!` | yes | — |
-| `legId` | `ID!` | yes | — |
+| `laneId` | `ID` | no | — |
+| `legId` | `ID` | no | — |
 | `pauseInFlightRuns` | `Boolean!` | yes | — |
 
 ## Gateway notes
