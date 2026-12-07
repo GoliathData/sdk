@@ -2527,7 +2527,7 @@ export type SkippedRunContactReason =
    */
   | 'REPLY_STOPPED';
 
-/** SMS_STOP: texted STOP. SMS_REPLY_OPT_OUT: asked to stop in other words. CARRIER: carrier-reported. MANUAL: a teammate blocked it. */
+/** SMS_STOP: texted STOP or clearly asked to stop. SMS_REPLY_OPT_OUT: an older reply read as asking to stop. CARRIER: carrier-reported. MANUAL: a teammate blocked it. */
 export type SmsOptOutSource =
   | 'CARRIER'
   | 'IMPORT'
