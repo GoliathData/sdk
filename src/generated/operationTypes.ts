@@ -2941,6 +2941,10 @@ export type TextMessageStatus =
   | 'SENT'
   | 'SKIPPED';
 
+/**
+ * A time zone, answered as one of these values. As input each value is also taken by its IANA zone name
+ * ("America/Chicago" for CST), by any IANA zone keeping the same clock all year ("America/Detroit" for EST), or quoted.
+ */
 export type Timezone =
   | 'AEST'
   | 'AKST'
@@ -7840,6 +7844,14 @@ export type GetMemberActivityQueryVariables = Exact<{
 }>;
 
 export type GetMemberActivityQuery = { __typename?: 'RootQuery', teamAnalyticsQuery?: { __typename?: 'TeamAnalyticsQuery', memberActivity?: { __typename?: 'MemberActivity', startDate: any, endDate: any, firstDay: string, lastDay: string, days: number, timeZone: string, userId: string, name?: string | null, emailsSent: number, notesWritten: number, tasksCreated: number, appointmentsBooked: number, tasksCompleted: number, pipelineStageMoves: number, texts: { __typename?: 'TextSendTally', attempted: number, sent: number, delivered: number, failed: number }, calls: { __typename?: 'CallTally', outboundCalls: number, inboundCalls: number, connectedCalls: number, conversationCalls: number, talkSeconds: number } } | null } | null };
+
+export type ListMemberTextsAndCallsQueryVariables = Exact<{
+  startDate: Scalars['DateTime']['input'];
+  endDate: Scalars['DateTime']['input'];
+  userId?: InputMaybe<Scalars['ID']['input']>;
+}>;
+
+export type ListMemberTextsAndCallsQuery = { __typename?: 'RootQuery', teamAnalyticsQuery?: { __typename?: 'TeamAnalyticsQuery', memberActivity?: { __typename?: 'MemberActivity', startDate: any, endDate: any, firstDay: string, lastDay: string, days: number, timeZone: string, userId: string, name?: string | null, texts: { __typename?: 'TextSendTally', attempted: number }, calls: { __typename?: 'CallTally', outboundCalls: number, inboundCalls: number }, textItems?: Array<{ __typename?: 'MemberTextItem', id: string, sentAt: any, status: TextMessageStatus, contactPhoneNumber: string, textConversationId: string }> | null, callItems?: Array<{ __typename?: 'MemberCallItem', id: string, startedAt: any, direction: CommunicationDirection, status: CallStatus, durationSeconds?: number | null, contactPhoneNumber: string }> | null } | null } | null };
 
 export type GetTeamMemberCapabilitiesQueryVariables = Exact<{
   userId: Scalars['ID']['input'];

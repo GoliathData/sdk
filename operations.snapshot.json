@@ -7254,6 +7254,19 @@
     "responseShape": "{\"teamMutation\":{\"grantTeamMemberCapability\":{\"id\":true}}}"
   },
   {
+    "operationId": "listMemberTextsAndCalls",
+    "domain": "team",
+    "operationType": "query",
+    "requiredScope": "READ",
+    "resultCap": null,
+    "rateLimited": false,
+    "idempotent": false,
+    "orgIdVariable": null,
+    "hasAuthorize": true,
+    "variableSignature": "startDate:DateTime!,endDate:DateTime!,userId:ID",
+    "responseShape": "{\"teamAnalyticsQuery\":{\"memberActivity\":{\"startDate\":true,\"endDate\":true,\"firstDay\":true,\"lastDay\":true,\"days\":true,\"timeZone\":true,\"userId\":true,\"name\":true,\"texts\":{\"attempted\":true},\"calls\":{\"outboundCalls\":true,\"inboundCalls\":true},\"textItems\":{\"id\":true,\"sentAt\":true,\"status\":true,\"contactPhoneNumber\":true,\"textConversationId\":true},\"callItems\":{\"id\":true,\"startedAt\":true,\"direction\":true,\"status\":true,\"durationSeconds\":true,\"contactPhoneNumber\":true}}}}"
+  },
+  {
     "operationId": "listTeamInvites",
     "domain": "team",
     "operationType": "query",
