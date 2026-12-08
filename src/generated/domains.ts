@@ -481,39 +481,6 @@ export class GoliathClient extends GoliathClientCore {
       this.request('notifyMe', variables, options, { operationType: 'mutation' }),
   }
 
-  readonly automationMap = {
-    /**
-     * Your organization's Automations Map. When there is none, this read draws it from the organization's workflows and AI employees (no agent turn) and saves it; null when there is nothing to draw. `story` (a MapStory: journeys, steps, edges and each step's detail, as JSON), `refStates` (each workflow or AI employee a step stands for, with its state now: on, off or draft, and its setup as label/value `facts`), and `changedSince` (records saved after this version: the Map may be out of date until the Automations chat redraws it). `story` null means the current version cannot be read. `pageId` and `version` are what the version ops take.
-     *
-     * @remarks Requires the READ scope.
-     */
-    getAutomationMap: (options?: RequestOptions): Promise<T.GetAutomationMapQuery> =>
-      this.request('getAutomationMap', undefined, options, { operationType: 'query' }),
-    /**
-     * One earlier version of the Map (`pageId`, `version`), with the `story` it was written with.
-     *
-     * @remarks Requires the READ scope.
-     */
-    getAutomationMapVersion: (variables: T.GetAutomationMapVersionQueryVariables, options?: RequestOptions): Promise<T.GetAutomationMapVersionQuery> =>
-      this.request('getAutomationMapVersion', variables, options, { operationType: 'query' }),
-    /**
-     * The Map's version history, newest first (`pageId` from getAutomationMap): each version's number, note, when, who, and `bySession` (Ask Goliath wrote it rather than a person).
-     *
-     * @remarks Requires the READ scope.
-     */
-    listAutomationMapVersions: (variables: T.ListAutomationMapVersionsQueryVariables, options?: RequestOptions): Promise<T.ListAutomationMapVersionsQuery> =>
-      this.request('listAutomationMapVersions', variables, options, { operationType: 'query' }),
-    /**
-     * Put an earlier Map version back, as the Map's Versions menu does: it is copied forward as the new current version, so nothing is lost and the step can be undone the same way. Changes the drawing only, never a workflow or AI employee.
-     *
-     * @remarks Requires the WRITE scope.
-     *
-     * Idempotent: pass `options.idempotencyKey` to make retries safe.
-     */
-    restoreAutomationMapVersion: (variables: T.RestoreAutomationMapVersionMutationVariables, options?: IdempotentRequestOptions): Promise<T.RestoreAutomationMapVersionMutation> =>
-      this.request('restoreAutomationMapVersion', variables, options, { operationType: 'mutation' }),
-  }
-
   readonly billing = {
     /**
      * Buy credit packs now on the card on file, as the Billing page does: one `{ creditType, packCode }` per credit type from getCreditPrices; `expectedAmountCents` is their summed `priceCents`, refused when it moved. `attemptKey` is new per purchase (8-128 of letters, digits, - or _), reused only to retry it. It never turns auto-recharge on: that is setCreditAutoRecharge, on its own card. Org admins only. When asked first, its card names the packs, the exact total, that it is non-refundable, and the card (getCreditAutoRecharge). `status`: PAID, PENDING (bank debit clearing), DECLINED (`message`), REQUIRES_ACTION (send getCreditsPurchaseUrl), NOTHING_DUE.
@@ -3043,7 +3010,7 @@ export class GoliathClient extends GoliathClientCore {
     getPhoneLineRingPolicy: (variables: T.GetPhoneLineRingPolicyQueryVariables, options?: RequestOptions): Promise<T.GetPhoneLineRingPolicyQuery> =>
       this.request('getPhoneLineRingPolicy', variables, options, { operationType: 'query' }),
     /**
-     * Who answers an inbound call or text: the call routing the Automations Map's Phone calls area shows, and who gets a new contact. `orgDefaultRingPolicy` is the default every line follows unless it has its own (null = none configured): `humanStage` is who rings first (`targetKind` LINE_OWNER the number's own user, SPECIFIC_USER one teammate, TEAM the teammates in `teamUserIds`, ORG_USER_ROTATION a rotation of lines, EXTERNAL or AREA_CODE_MAP forwarding; a null humanStage means nobody rings and the AI pickup answers at once), for `ringSeconds`, only inside its `schedule` (null = always); `aiStage` is the AI employees that pick up a missed call, in `rotation` (no AI answers only when it is empty or every one has `canAnswerCalls` false). `defaultInboundIntakePolicy` is who gets a NEW contact created by inbound traffic. Each line lists its owner and `ringPolicyId` / `assignmentPolicyId` (null = follows the default); read a line's own policy with getPhoneLineRingPolicy. Change a ring policy with setOrgDefaultRingPolicy or setPhoneLineRingPolicy.
+     * Who answers an inbound call or text: the call routing shown on the call routing page (Settings → Phone → Routing), and who gets a new contact. `orgDefaultRingPolicy` is the default every line follows unless it has its own (null = none configured): `humanStage` is who rings first (`targetKind` LINE_OWNER the number's own user, SPECIFIC_USER one teammate, TEAM the teammates in `teamUserIds`, ORG_USER_ROTATION a rotation of lines, EXTERNAL or AREA_CODE_MAP forwarding; a null humanStage means nobody rings and the AI pickup answers at once), for `ringSeconds`, only inside its `schedule` (null = always); `aiStage` is the AI employees that pick up a missed call, in `rotation` (no AI answers only when it is empty or every one has `canAnswerCalls` false). `defaultInboundIntakePolicy` is who gets a NEW contact created by inbound traffic. Each line lists its owner and `ringPolicyId` / `assignmentPolicyId` (null = follows the default); read a line's own policy with getPhoneLineRingPolicy. Change a ring policy with setOrgDefaultRingPolicy or setPhoneLineRingPolicy.
      *
      * @remarks Requires the READ scope.
      */

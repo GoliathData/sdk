@@ -702,58 +702,6 @@
     "responseShape": "{\"agentChatMutation\":{\"notifyMe\":true}}"
   },
   {
-    "operationId": "getAutomationMap",
-    "domain": "automationMap",
-    "operationType": "query",
-    "requiredScope": "READ",
-    "resultCap": null,
-    "rateLimited": false,
-    "idempotent": false,
-    "orgIdVariable": null,
-    "hasAuthorize": false,
-    "variableSignature": "",
-    "responseShape": "{\"automationPagesQuery\":{\"map\":{\"pageId\":true,\"version\":true,\"story\":true,\"refStates\":{\"kind\":true,\"id\":true,\"name\":true,\"state\":true,\"editing\":true,\"domain\":true,\"channels\":true,\"facts\":{\"label\":true,\"value\":true}},\"changedSince\":{\"kind\":true,\"id\":true,\"name\":true,\"onMap\":true,\"change\":true}}}}"
-  },
-  {
-    "operationId": "getAutomationMapVersion",
-    "domain": "automationMap",
-    "operationType": "query",
-    "requiredScope": "READ",
-    "resultCap": null,
-    "rateLimited": false,
-    "idempotent": false,
-    "orgIdVariable": null,
-    "hasAuthorize": false,
-    "variableSignature": "pageId:ID!,version:Int!",
-    "responseShape": "{\"automationPagesQuery\":{\"page\":{\"id\":true,\"version\":true,\"story\":true,\"note\":true,\"createdAt\":true,\"authorName\":true}}}"
-  },
-  {
-    "operationId": "listAutomationMapVersions",
-    "domain": "automationMap",
-    "operationType": "query",
-    "requiredScope": "READ",
-    "resultCap": null,
-    "rateLimited": false,
-    "idempotent": false,
-    "orgIdVariable": null,
-    "hasAuthorize": false,
-    "variableSignature": "pageId:ID!",
-    "responseShape": "{\"automationPagesQuery\":{\"pageVersions\":{\"version\":true,\"note\":true,\"createdAt\":true,\"authorName\":true,\"bySession\":true}}}"
-  },
-  {
-    "operationId": "restoreAutomationMapVersion",
-    "domain": "automationMap",
-    "operationType": "mutation",
-    "requiredScope": "WRITE",
-    "resultCap": null,
-    "rateLimited": false,
-    "idempotent": true,
-    "orgIdVariable": null,
-    "hasAuthorize": false,
-    "variableSignature": "pageId:ID!,version:Int!",
-    "responseShape": "{\"automationPagesMutation\":{\"restorePageVersion\":{\"id\":true,\"currentVersion\":true,\"updatedAt\":true}}}"
-  },
-  {
     "operationId": "buyCreditPacks",
     "domain": "billing",
     "operationType": "mutation",

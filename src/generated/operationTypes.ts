@@ -3919,30 +3919,6 @@ export type NotifyMeMutationVariables = Exact<{
 
 export type NotifyMeMutation = { __typename?: 'RootMutation', agentChatMutation?: { __typename?: 'AgentChatMutation', notifyMe?: any | null } | null };
 
-export type GetAutomationMapQueryVariables = Exact<{ [key: string]: never; }>;
-
-export type GetAutomationMapQuery = { __typename?: 'RootQuery', automationPagesQuery?: { __typename?: 'AutomationPagesQuery', map?: { __typename?: 'AutomationMap', pageId: string, version: number, story?: any | null, refStates: Array<{ __typename?: 'AutomationMapRefState', kind: string, id: string, name: string, state: string, editing: boolean, domain?: string | null, channels: Array<string>, facts: Array<{ __typename?: 'AutomationMapFact', label: string, value: string }> }>, changedSince: Array<{ __typename?: 'AutomationMapChange', kind: string, id: string, name: string, onMap: boolean, change: string }> } | null } | null };
-
-export type ListAutomationMapVersionsQueryVariables = Exact<{
-  pageId: Scalars['ID']['input'];
-}>;
-
-export type ListAutomationMapVersionsQuery = { __typename?: 'RootQuery', automationPagesQuery?: { __typename?: 'AutomationPagesQuery', pageVersions?: Array<{ __typename?: 'AutomationPageVersionSummary', version: number, note?: string | null, createdAt: any, authorName?: string | null, bySession: boolean }> | null } | null };
-
-export type GetAutomationMapVersionQueryVariables = Exact<{
-  pageId: Scalars['ID']['input'];
-  version: Scalars['Int']['input'];
-}>;
-
-export type GetAutomationMapVersionQuery = { __typename?: 'RootQuery', automationPagesQuery?: { __typename?: 'AutomationPagesQuery', page?: { __typename?: 'AutomationPageDocument', id: string, version: number, story?: any | null, note?: string | null, createdAt: any, authorName?: string | null } | null } | null };
-
-export type RestoreAutomationMapVersionMutationVariables = Exact<{
-  pageId: Scalars['ID']['input'];
-  version: Scalars['Int']['input'];
-}>;
-
-export type RestoreAutomationMapVersionMutation = { __typename?: 'RootMutation', automationPagesMutation?: { __typename?: 'AutomationPagesMutation', restorePageVersion?: { __typename?: 'AutomationPage', id: string, currentVersion: number, updatedAt: any } | null } | null };
-
 export type GetCreditPricesQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type GetCreditPricesQuery = { __typename?: 'RootQuery', billing?: { __typename?: 'BillingQuery', getCreditPrices?: { __typename?: 'CreditPrices', packs: Array<{ __typename?: 'CreditPackPrice', creditType: CreditType, code: string, units: number, priceCents: number, available: boolean }> } | null } | null };

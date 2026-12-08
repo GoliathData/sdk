@@ -33,7 +33,6 @@ Transport, retries, typed errors, and idempotency semantics are documented in th
 | `appointments` | 12 |
 | `askGoliath` | 8 |
 | `askGoliathTools` | 2 |
-| `automationMap` | 4 |
 | `billing` | 16 |
 | `bulkTasks` | 1 |
 | `callLists` | 10 |
