@@ -3082,8 +3082,8 @@ export type UpdateContentTemplateInput = {
 };
 
 export type UpdateSpacePageInput = {
-  /** Who is changing it: `DevSession_<sessionId>`, a dev session working for the key's owner. */
-  actorGrn: Scalars['String']['input'];
+  /** Who is changing it: `DevSession_<sessionId>`, a dev session working for the key's owner. Omitted, the caller itself (an agent's run is stamped as that run). */
+  actorGrn?: InputMaybe<Scalars['String']['input']>;
   /** The version the HTML was based on: refused (CONFLICT) when someone saved after it. */
   baseVersionId?: InputMaybe<Scalars['ID']['input']>;
   /** New HTML as the page's next version; omitted, only the title changes. */
