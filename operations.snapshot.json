@@ -5665,7 +5665,7 @@
     "orgIdVariable": null,
     "hasAuthorize": false,
     "variableSignature": "propertyIds:[ID!]!",
-    "responseShape": "{\"property\":{\"fetchRelatedProperties\":{\"propertyId\":true,\"propertyType\":true,\"numberOfBedrooms\":true,\"numberOfBathrooms\":true,\"livingAreaSquareFeet\":true,\"yearBuilt\":true,\"lastSaleDate\":true,\"lastSaleAmount\":true,\"estimatedValueDollars\":true,\"ownerOccupied\":true,\"mlsStatus\":true,\"spicyLeadScore\":true,\"nameOnDeedUnformatted\":true,\"coOwnerNameOnDeedUnformatted\":true,\"ownerAddressFull\":true,\"addressFull\":true,\"countyFips\":true,\"countyName\":true,\"latitude\":true,\"longitude\":true,\"yearsOfOwnership\":true,\"ownerPortfolioSize\":true}}}"
+    "responseShape": "{\"property\":{\"fetchRelatedProperties\":{\"propertyId\":true,\"propertyType\":true,\"numberOfBedrooms\":true,\"numberOfBathrooms\":true,\"livingAreaSquareFeet\":true,\"yearBuilt\":true,\"lastSaleDate\":true,\"lastSaleAmount\":true,\"estimatedValueDollars\":true,\"ownerOccupied\":true,\"mlsStatus\":true,\"spicyLeadScore\":true,\"nameOnDeedUnformatted\":true,\"coOwnerNameOnDeedUnformatted\":true,\"ownerAddressFull\":true,\"addressFull\":true,\"countyFips\":true,\"countyName\":true,\"latitude\":true,\"longitude\":true,\"yearsOfOwnership\":true,\"ownerPortfolioSize\":true,\"estimatedEquity\":{\"dollars\":true,\"percent\":true}}}}"
   },
   {
     "operationId": "getZoningCodes",

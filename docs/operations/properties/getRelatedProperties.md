@@ -4,7 +4,7 @@
 
 query · domain `properties` · requires the READ scope
 
-Batch property attributes by id (esId): owner of record and mailing address, beds/baths/size, year built, last sale, value, occupancy, county, lat/long, years owned, `ownerPortfolioSize` (parcels the owner holds). Spends one export credit per returned property not yet paid for (see getProperty).
+Batch property attributes by id (esId): owner of record and mailing address, beds/baths/size, year built, last sale, value, occupancy, county, lat/long, years owned, `ownerPortfolioSize` (parcels the owner holds), `estimatedEquity` ({ dollars, percent }: the equity the property page shows, against the open loans on the current ownership, negative when underwater; the open loan balance is value minus equity dollars; unrounded estimates, so round to whole dollars and percent; null when no honest figure exists). Spends one export credit per returned property not yet paid for (see getProperty).
 
 ## Call
 
@@ -50,7 +50,11 @@ The field tree of the exact selection set the gateway executes (leaf → `true`)
       "latitude": true,
       "longitude": true,
       "yearsOfOwnership": true,
-      "ownerPortfolioSize": true
+      "ownerPortfolioSize": true,
+      "estimatedEquity": {
+        "dollars": true,
+        "percent": true
+      }
     }
   }
 }
