@@ -1204,7 +1204,7 @@
       "domain": "appointments",
       "operationType": "mutation",
       "requiredScope": "WRITE",
-      "description": "A reminder TEXTS REAL CONTACTS automatically. Before calling, show the user every step's exact message and timing and wait for their OK; never send copy they have not seen or that you reworded. Messages may use {{merge fields}} (APPOINTMENT keys, see updateWorkflowGraph); a step whose field an appointment cannot fill is NOT sent, so use fields every appointment has. Create a reminder: one SMS to the appointment's linked contacts per step, each sent amountBefore + unitBefore before its start (amountBefore 0 = as the appointment is booked). isGlobal: true makes it the org default, replacing any prior one. The org DEFAULT reminder (\"Run for every appointment\") is attached automatically to booking-page and AI-employee bookings and preselected in the app's appointment form; NOT to appointments created through this API (pass its id as appointmentReminderWorkflowGroupId on createAppointment) nor to existing ones (updateAppointment attaches it). With none flagged and exactly ONE reminder, that one is the default anyway. So the org's FIRST reminder texts new bookings even without isGlobal; any other without it is a preset that sends for nothing until attached. listAppointmentReminders first: when one with the same timing exists, offer to make it the default (setDefaultAppointmentReminder) or edit it rather than add a duplicate.",
+      "description": "A reminder TEXTS REAL CONTACTS automatically. Before calling, show the user every step's exact message and timing and wait for their OK; never send copy they have not seen or that you reworded. Messages may use {{merge fields}} (APPOINTMENT keys, see updateWorkflowGraph); a step whose field an appointment cannot fill is NOT sent, so use fields every appointment has. Create a reminder: one SMS to the appointment's linked contacts per step, each sent amountBefore + unitBefore before its start (amountBefore 0 = as the appointment is booked). isGlobal: true makes it the org default, replacing any prior one. The org DEFAULT reminder (\"Run for every appointment\") is attached automatically to booking-page and AI-employee bookings and preselected in the app's appointment form; NOT to appointments created through this API (pass its id as appointmentReminderWorkflowGroupId on createAppointment) nor to existing ones (updateAppointment attaches it). Use orgDefaultReminderId from listAppointmentReminders as the default (null: none); never work it out from isGlobal, since a paused default is not listed and then means none. So the org's FIRST reminder texts new bookings even without isGlobal; any other without it is a preset that sends for nothing until attached. listAppointmentReminders first: when one with the same timing exists, offer to make it the default (setDefaultAppointmentReminder) or edit it rather than add a duplicate.",
       "resultCap": null,
       "rateLimited": false,
       "idempotent": true,
@@ -1330,7 +1330,7 @@
       "domain": "appointments",
       "operationType": "query",
       "requiredScope": "READ",
-      "description": "The organization's appointment reminders: each with its `steps` (one SMS each, its message and amountBefore + unitBefore lead time, longest lead first) and isGlobal (true on the flagged default). The org DEFAULT reminder (\"Run for every appointment\") is attached automatically to booking-page and AI-employee bookings and preselected in the app's appointment form; NOT to appointments created through this API (pass its id as appointmentReminderWorkflowGroupId on createAppointment) nor to existing ones (updateAppointment attaches it). With none flagged and exactly ONE reminder, that one is the default anyway. Attach one by passing its id as appointmentReminderWorkflowGroupId to createAppointment/updateAppointment (the responses echo it under that name).",
+      "description": "The organization's appointment reminders: each with its `steps` (one SMS each, its message and amountBefore + unitBefore lead time, longest lead first) and isGlobal (true on the flagged default), plus orgDefaultReminderId (the default the server resolves). The org DEFAULT reminder (\"Run for every appointment\") is attached automatically to booking-page and AI-employee bookings and preselected in the app's appointment form; NOT to appointments created through this API (pass its id as appointmentReminderWorkflowGroupId on createAppointment) nor to existing ones (updateAppointment attaches it). Use orgDefaultReminderId from listAppointmentReminders as the default (null: none); never work it out from isGlobal, since a paused default is not listed and then means none. Attach one by passing its id as appointmentReminderWorkflowGroupId to createAppointment/updateAppointment (the responses echo it under that name).",
       "resultCap": null,
       "rateLimited": false,
       "idempotent": false,
@@ -1348,7 +1348,8 @@
             },
             "isGlobal": true,
             "createdAt": true
-          }
+          },
+          "orgDefaultReminderId": true
         }
       }
     },
@@ -1444,7 +1445,7 @@
       "domain": "appointments",
       "operationType": "mutation",
       "requiredScope": "WRITE",
-      "description": "Turn \"Run for every appointment\" on or off for one reminder (appointmentReminderId), its messages and timing untouched. isGlobal: true makes it the org default and clears any previous one (an org has at most one); false clears it on this one. The org DEFAULT reminder (\"Run for every appointment\") is attached automatically to booking-page and AI-employee bookings and preselected in the app's appointment form; NOT to appointments created through this API (pass its id as appointmentReminderWorkflowGroupId on createAppointment) nor to existing ones (updateAppointment attaches it). With none flagged and exactly ONE reminder, that one is the default anyway. Confirm with the user before switching it on: from then on every booking texts its contacts this reminder's copy.",
+      "description": "Turn \"Run for every appointment\" on or off for one reminder (appointmentReminderId), its messages and timing untouched. isGlobal: true makes it the org default and clears any previous one (an org has at most one); false clears it on this one. The org DEFAULT reminder (\"Run for every appointment\") is attached automatically to booking-page and AI-employee bookings and preselected in the app's appointment form; NOT to appointments created through this API (pass its id as appointmentReminderWorkflowGroupId on createAppointment) nor to existing ones (updateAppointment attaches it). Use orgDefaultReminderId from listAppointmentReminders as the default (null: none); never work it out from isGlobal, since a paused default is not listed and then means none. Confirm with the user before switching it on: from then on every booking texts its contacts this reminder's copy.",
       "resultCap": null,
       "rateLimited": false,
       "idempotent": true,

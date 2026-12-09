@@ -3757,7 +3757,7 @@ export type CheckAvailabilityQuery = { __typename?: 'RootQuery', availabilityQue
 
 export type ListAppointmentRemindersQueryVariables = Exact<{ [key: string]: never; }>;
 
-export type ListAppointmentRemindersQuery = { __typename?: 'RootQuery', appointmentReminderQuery?: { __typename?: 'AppointmentReminderQuery', listAppointmentReminders?: Array<{ __typename?: 'AppointmentReminder', id: string, isGlobal: boolean, createdAt: any, steps: Array<{ __typename?: 'AppointmentReminderStep', message: string, amountBefore: number, unitBefore: AppointmentReminderTimeUnit }> }> | null } | null };
+export type ListAppointmentRemindersQuery = { __typename?: 'RootQuery', appointmentReminderQuery?: { __typename?: 'AppointmentReminderQuery', orgDefaultReminderId?: string | null, listAppointmentReminders?: Array<{ __typename?: 'AppointmentReminder', id: string, isGlobal: boolean, createdAt: any, steps: Array<{ __typename?: 'AppointmentReminderStep', message: string, amountBefore: number, unitBefore: AppointmentReminderTimeUnit }> }> | null } | null };
 
 export type CreateAppointmentReminderMutationVariables = Exact<{
   steps: Array<AppointmentReminderStepInput> | AppointmentReminderStepInput;
