@@ -116,8 +116,10 @@ The field tree of the exact selection set the gateway executes (leaf → `true`)
       "tasks": {
         "id": true,
         "title": true,
+        "description": true,
         "dueDate": true,
-        "completedAt": true
+        "completedAt": true,
+        "outcome": true
       },
       "customFieldValues": {
         "id": true,
