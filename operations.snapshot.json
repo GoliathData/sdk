@@ -741,6 +741,19 @@
     "responseShape": "{\"billing\":{\"getAddOnPrices\":{\"extraSeatPriceCents\":true}}}"
   },
   {
+    "operationId": "getAiCreditStatement",
+    "domain": "billing",
+    "operationType": "query",
+    "requiredScope": "READ",
+    "resultCap": null,
+    "rateLimited": false,
+    "idempotent": false,
+    "orgIdVariable": null,
+    "hasAuthorize": false,
+    "variableSignature": "days:Int,timeZone:String,taskDate:String",
+    "responseShape": "{\"subscriptionQuery\":{\"aiCreditStatement\":{\"timeZone\":true,\"windowDays\":true,\"days\":{\"date\":true,\"credits\":true,\"sources\":{\"label\":true,\"credits\":true}},\"taskDate\":true,\"tasks\":{\"label\":true,\"sessionId\":true,\"title\":true,\"employeeName\":true,\"contactId\":true,\"contactName\":true,\"credits\":true},\"otherTaskCredits\":true}}}"
+  },
+  {
     "operationId": "getAiCreditUsage",
     "domain": "billing",
     "operationType": "query",
@@ -8524,7 +8537,7 @@
     "idempotent": true,
     "orgIdVariable": null,
     "hasAuthorize": true,
-    "variableSignature": "workflowAutomationId:ID!",
+    "variableSignature": "workflowAutomationId:ID!,expectedUpdatedAt:DateTime",
     "responseShape": "{\"workflowAutomationsMutation\":{\"resumeWorkflowVersion\":{\"id\":true,\"workflowGroupId\":true,\"name\":true,\"status\":true}}}"
   },
   {

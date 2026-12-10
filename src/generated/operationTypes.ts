@@ -3969,6 +3969,14 @@ export type GetAiCreditUsageQueryVariables = Exact<{
 
 export type GetAiCreditUsageQuery = { __typename?: 'RootQuery', subscriptionQuery?: { __typename?: 'SubscriptionQuery', aiCreditUsage?: { __typename?: 'AiCreditUsageSummary', windowDays: number, creditsConsumed: number, balanceCredits: number, outOfCredits: boolean, lowOnCredits: boolean, lowCreditThresholdCredits: number, planAllowance: { __typename?: 'AiCreditPlanAllowance', includedCredits: number, usedThisPeriod: number, includedRemaining: number, purchasedBalance: number, lockedDuringTrial: boolean, periodResetsAt?: any | null } } | null, aiCreditUsageBySource?: { __typename?: 'AiCreditUsageBySource', windowDays: number, sources: Array<{ __typename?: 'AiCreditUsageSourceRow', label: string, credits: number }> } | null } | null };
 
+export type GetAiCreditStatementQueryVariables = Exact<{
+  days?: InputMaybe<Scalars['Int']['input']>;
+  timeZone?: InputMaybe<Scalars['String']['input']>;
+  taskDate?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+export type GetAiCreditStatementQuery = { __typename?: 'RootQuery', subscriptionQuery?: { __typename?: 'SubscriptionQuery', aiCreditStatement?: { __typename?: 'AiCreditStatement', timeZone: string, windowDays: number, taskDate: string, otherTaskCredits?: number | null, days?: Array<{ __typename?: 'AiCreditStatementDay', date: string, credits: number, sources: Array<{ __typename?: 'AiCreditUsageSourceRow', label: string, credits: number }> }> | null, tasks?: Array<{ __typename?: 'AiCreditStatementTask', label: string, sessionId?: string | null, title?: string | null, employeeName?: string | null, contactId?: string | null, contactName?: string | null, credits: number }> | null } | null } | null };
+
 export type GetPlanCatalogQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type GetPlanCatalogQuery = { __typename?: 'RootQuery', billing?: { __typename?: 'BillingQuery', getPlanPrices?: { __typename?: 'PlanPrices', oneMonthStarterPriceCents: number, oneMonthRampPriceCents: number, annualRampPriceCents: number, oneMonthGrowthPriceCents: number, annualGrowthPriceCents: number, oneMonthScalePriceCents: number, annualScalePriceCents: number, oneMonthStarterPriceFormatted: string, oneMonthRampPriceFormatted: string, annualRampPriceFormatted: string, oneMonthGrowthPriceFormatted: string, annualGrowthPriceFormatted: string, oneMonthScalePriceFormatted: string, annualScalePriceFormatted: string } | null, getPlanCatalog?: Array<{ __typename?: 'PlanCatalogEntry', planCode: PlanCode, featureLimits: { __typename?: 'FeatureLimits', seatsCap?: number | null, skiptraceCap?: number | null, emailVerificationCap?: number | null, exportPropertiesCap?: number | null, aiCreditsCap?: number | null, smsCreditsCap?: number | null, phoneNumbersCap?: number | null, callingMinutesCap?: number | null } }> | null } | null };
@@ -8420,6 +8428,7 @@ export type StopWorkflowRunMutation = { __typename?: 'RootMutation', workflowAut
 
 export type ResumeWorkflowVersionMutationVariables = Exact<{
   workflowAutomationId: Scalars['ID']['input'];
+  expectedUpdatedAt?: InputMaybe<Scalars['DateTime']['input']>;
 }>;
 
 export type ResumeWorkflowVersionMutation = { __typename?: 'RootMutation', workflowAutomationsMutation?: { __typename?: 'WorkflowAutomationsMutation', resumeWorkflowVersion?: { __typename?: 'WorkflowAutomation', id: string, workflowGroupId: string, name: string, status: WorkflowAutomationStatus } | null } | null };
