@@ -4,7 +4,7 @@
 
 query · domain `websites` · requires the READ scope
 
-The organization's domains and their DNS records as last read: each record's id (what requestDomainDnsChange names), values and `access` (LOCKED: never editable; MAIL: carries email; OPEN), plus edits applying or refused in the last 15 minutes. Org admins; null while domains are off.
+The organization's domains and their DNS records as last read: each record's id (what requestDomainDnsChange names), values and `access` (LOCKED: never editable; MAIL: carries email; OPEN), plus edits applying or refused in the last 15 minutes. Org admins.
 
 ## Call
 

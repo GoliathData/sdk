@@ -2717,6 +2717,19 @@
     "responseShape": "{\"contractsMutation\":{\"completeContract\":{\"id\":true,\"title\":true,\"status\":true,\"revisionNumber\":true}}}"
   },
   {
+    "operationId": "duplicateContractTemplate",
+    "domain": "contracts",
+    "operationType": "mutation",
+    "requiredScope": "WRITE",
+    "resultCap": null,
+    "rateLimited": false,
+    "idempotent": true,
+    "orgIdVariable": null,
+    "hasAuthorize": false,
+    "variableSignature": "input:AdminContractArchiveTemplateInput!",
+    "responseShape": "{\"contractsMutation\":{\"duplicateTemplate\":{\"id\":true,\"name\":true,\"status\":true}}}"
+  },
+  {
     "operationId": "getContract",
     "domain": "contracts",
     "operationType": "query",
@@ -7953,20 +7966,7 @@
     "orgIdVariable": null,
     "hasAuthorize": false,
     "variableSignature": "workflowGroupId:ID!",
-    "responseShape": "{\"workflowAutomationsQuery\":{\"workflowGroup\":{\"id\":true,\"name\":true,\"description\":true,\"status\":true,\"channels\":true,\"channelsAcrossVersions\":true,\"workflowDomain\":true,\"systemCategory\":true,\"sendWindow\":true,\"folderId\":true,\"createdAt\":true,\"updatedAt\":true,\"archivedAt\":true,\"currentVersion\":{\"id\":true,\"name\":true,\"status\":true,\"stepKinds\":true,\"updatedAt\":true},\"pendingDraft\":{\"id\":true,\"name\":true,\"status\":true,\"stepKinds\":true,\"updatedAt\":true},\"versions\":{\"id\":true,\"name\":true,\"status\":true,\"publishedAt\":true,\"pausedAt\":true,\"createdAt\":true,\"updatedAt\":true},\"draftValidation\":{\"isValid\":true,\"errors\":true,\"carrierRisk\":{\"nodeId\":true,\"body\":true,\"band\":true,\"templateId\":true,\"isFallback\":true}},\"draftSetupFindings\":{\"checkId\":true,\"severity\":true,\"nodeId\":true,\"message\":true,\"fixHint\":true,\"fieldKey\":true},\"runsPausedWithWorkflow\":true,\"runsParkedByPublish\":true},\"workflowDiagnosis\":{\"versionStatus\":true,\"line\":{\"cause\":true,\"sentence\":true,\"count\":true,\"reason\":true,\"fix\":{\"label\":true},\"endsAt\":true,\"explain\":true,\"howToFix\":true},\"causes\":{\"cause\":true,\"sentence\":true}}}}"
-  },
-  {
-    "operationId": "getWorkflowDiagnosis",
-    "domain": "workflows",
-    "operationType": "query",
-    "requiredScope": "READ",
-    "resultCap": null,
-    "rateLimited": false,
-    "idempotent": false,
-    "orgIdVariable": null,
-    "hasAuthorize": false,
-    "variableSignature": "workflowGroupId:ID!",
-    "responseShape": "{\"workflowAutomationsQuery\":{\"workflowDiagnosis\":{\"workflowGroupId\":true,\"workflowAutomationId\":true,\"versionStatus\":true,\"readAt\":true,\"line\":{\"cause\":true,\"code\":true,\"sentence\":true,\"count\":true,\"stepId\":true,\"laneId\":true,\"legId\":true,\"reason\":true,\"fix\":{\"kind\":true,\"label\":true},\"endsAt\":true,\"explain\":true,\"howToFix\":true},\"causes\":{\"cause\":true,\"code\":true,\"sentence\":true,\"count\":true,\"stepId\":true,\"laneId\":true,\"legId\":true,\"fix\":{\"kind\":true,\"label\":true},\"endsAt\":true},\"lanes\":{\"laneId\":true,\"legId\":true,\"name\":true,\"paused\":{\"at\":true},\"hereNow\":true,\"sending\":true,\"waiting\":true,\"needsAttention\":true,\"replied\":{\"last30Days\":true},\"done\":{\"group\":true,\"last30Days\":true}},\"steps\":{\"stepId\":true,\"laneId\":true,\"legId\":true,\"label\":true,\"hereNow\":true,\"sending\":true,\"waiting\":true,\"needsAttention\":true,\"overdue\":true,\"behind\":true,\"reasons\":{\"code\":true,\"word\":true,\"doneGroup\":true,\"sentence\":true,\"count\":true,\"until\":true,\"fix\":{\"kind\":true,\"label\":true}}},\"starts\":{\"laneId\":true,\"legId\":true,\"wayInId\":true,\"letIn\":{\"last7Days\":true,\"last30Days\":true},\"turnedAway\":{\"code\":true,\"sentence\":true,\"last7Days\":true,\"last30Days\":true,\"fix\":{\"kind\":true,\"label\":true}}}}}}"
+    "responseShape": "{\"workflowAutomationsQuery\":{\"workflowGroup\":{\"id\":true,\"name\":true,\"description\":true,\"status\":true,\"channels\":true,\"channelsAcrossVersions\":true,\"workflowDomain\":true,\"systemCategory\":true,\"sendWindow\":true,\"folderId\":true,\"createdAt\":true,\"updatedAt\":true,\"archivedAt\":true,\"currentVersion\":{\"id\":true,\"name\":true,\"status\":true,\"stepKinds\":true,\"updatedAt\":true},\"pendingDraft\":{\"id\":true,\"name\":true,\"status\":true,\"stepKinds\":true,\"updatedAt\":true},\"versions\":{\"id\":true,\"name\":true,\"status\":true,\"publishedAt\":true,\"pausedAt\":true,\"createdAt\":true,\"updatedAt\":true},\"draftValidation\":{\"isValid\":true,\"errors\":true,\"carrierRisk\":{\"nodeId\":true,\"body\":true,\"band\":true,\"templateId\":true,\"isFallback\":true}},\"draftSetupFindings\":{\"checkId\":true,\"severity\":true,\"nodeId\":true,\"message\":true,\"fixHint\":true,\"fieldKey\":true},\"runsPausedWithWorkflow\":true,\"runsParkedByPublish\":true}}}"
   },
   {
     "operationId": "getWorkflowStats",
@@ -8019,19 +8019,6 @@
     "hasAuthorize": true,
     "variableSignature": "workflowAutomationId:ID!",
     "responseShape": "{\"workflowAutomationsQuery\":{\"workflowAutomation\":{\"id\":true,\"workflowGroupId\":true,\"name\":true,\"description\":true,\"status\":true,\"channels\":true,\"workflowDomain\":true,\"stepKinds\":true,\"updatedAt\":true,\"inWords\":{\"triggers\":true,\"triggerOperator\":true,\"stopsWhen\":true,\"names\":{\"id\":true,\"name\":true,\"kind\":true}},\"graph\":true}}}"
-  },
-  {
-    "operationId": "getWorkflowVersionLanes",
-    "domain": "workflows",
-    "operationType": "query",
-    "requiredScope": "READ",
-    "resultCap": null,
-    "rateLimited": false,
-    "idempotent": false,
-    "orgIdVariable": null,
-    "hasAuthorize": true,
-    "variableSignature": "workflowAutomationId:ID!",
-    "responseShape": "{\"workflowAutomationsQuery\":{\"workflowAutomationLanes\":{\"workflowGroupId\":true,\"lanes\":true,\"readOnlyNodeIds\":true,\"updatedAt\":true,\"createdAt\":true,\"lanePauses\":{\"laneId\":true,\"legId\":true,\"pausedAt\":true}}}}"
   },
   {
     "operationId": "getWorkflowVersionStats",
@@ -8294,19 +8281,6 @@
     "responseShape": "{\"workflowAutomationsMutation\":{\"pauseWorkflow\":{\"id\":true,\"name\":true,\"status\":true}}}"
   },
   {
-    "operationId": "pauseWorkflowLane",
-    "domain": "workflows",
-    "operationType": "mutation",
-    "requiredScope": "WRITE",
-    "resultCap": null,
-    "rateLimited": false,
-    "idempotent": true,
-    "orgIdVariable": null,
-    "hasAuthorize": false,
-    "variableSignature": "workflowGroupId:ID!,laneId:ID,legId:ID,pauseInFlightRuns:Boolean!",
-    "responseShape": "{\"workflowAutomationsMutation\":{\"pauseWorkflowLane\":{\"id\":true,\"name\":true,\"status\":true}}}"
-  },
-  {
     "operationId": "pauseWorkflowRun",
     "domain": "workflows",
     "operationType": "mutation",
@@ -8502,19 +8476,6 @@
     "responseShape": "{\"workflowAutomationsMutation\":{\"resumeMostRecentlyPausedWorkflow\":{\"id\":true,\"name\":true,\"status\":true,\"currentVersion\":{\"id\":true,\"status\":true}}}}"
   },
   {
-    "operationId": "resumeWorkflowLane",
-    "domain": "workflows",
-    "operationType": "mutation",
-    "requiredScope": "WRITE",
-    "resultCap": null,
-    "rateLimited": false,
-    "idempotent": true,
-    "orgIdVariable": null,
-    "hasAuthorize": false,
-    "variableSignature": "workflowGroupId:ID!,laneId:ID,legId:ID",
-    "responseShape": "{\"workflowAutomationsMutation\":{\"resumeWorkflowLane\":{\"id\":true,\"name\":true,\"status\":true}}}"
-  },
-  {
     "operationId": "resumeWorkflowRun",
     "domain": "workflows",
     "operationType": "mutation",
@@ -8669,19 +8630,6 @@
     "hasAuthorize": true,
     "variableSignature": "workflowAutomationId:ID!,workflowGraph:SuperJSON!,expectedUpdatedAt:DateTime,acknowledgeGraphWeakening:Boolean",
     "responseShape": "{\"workflowAutomationsMutation\":{\"updateWorkflowAutomationGraph\":{\"id\":true,\"workflowGroupId\":true,\"name\":true,\"status\":true,\"stepKinds\":true,\"updatedAt\":true,\"workflowGroup\":{\"id\":true,\"status\":true,\"draftValidation\":{\"isValid\":true,\"errors\":true},\"draftSetupFindings\":{\"checkId\":true,\"severity\":true,\"nodeId\":true,\"message\":true,\"fixHint\":true,\"fieldKey\":true}}}}}"
-  },
-  {
-    "operationId": "updateWorkflowLanes",
-    "domain": "workflows",
-    "operationType": "mutation",
-    "requiredScope": "WRITE",
-    "resultCap": null,
-    "rateLimited": false,
-    "idempotent": true,
-    "orgIdVariable": null,
-    "hasAuthorize": true,
-    "variableSignature": "workflowAutomationId:ID!,workflowLanes:SuperJSON!,expectedUpdatedAt:DateTime,acknowledgeGraphWeakening:Boolean",
-    "responseShape": "{\"workflowAutomationsMutation\":{\"updateWorkflowAutomationLanes\":{\"workflowGroupId\":true,\"lanes\":true,\"readOnlyNodeIds\":true,\"updatedAt\":true}}}"
   },
   {
     "operationId": "updateWorkflowPriority",

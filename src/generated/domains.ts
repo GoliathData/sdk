@@ -1813,6 +1813,15 @@ export class GoliathClient extends GoliathClientCore {
     completeContract: (variables: T.CompleteContractMutationVariables, options?: IdempotentRequestOptions): Promise<T.CompleteContractMutation> =>
       this.request('completeContract', variables, options, { operationType: 'mutation' }),
     /**
+     * Copy a template as a new unpublished draft named "<name> (copy)": its signer roles, fields and values as its draft holds them, and its own copy of the PDF; the original is not changed. The person changes and publishes the copy in the app (`/contracts/templates/<id>`); a signer beyond the contact and the sender cannot be added there. Needs the manage contracts capability.
+     *
+     * @remarks Requires the WRITE scope.
+     *
+     * Idempotent: pass `options.idempotencyKey` to make retries safe.
+     */
+    duplicateContractTemplate: (variables: T.DuplicateContractTemplateMutationVariables, options?: IdempotentRequestOptions): Promise<T.DuplicateContractTemplateMutation> =>
+      this.request('duplicateContractTemplate', variables, options, { operationType: 'mutation' }),
+    /**
      * One contract: its values, each signer's status (viewed, signed, declined with their reason, a deliveryProblem when their link never arrived) and short-lived PDF links (`signedPdfUrl` once everyone signed). READY means prepared but not sent. Send, Remind, Correct and Void are buttons on `/contracts/<id>` (and, for a developer-API key, remindContract and voidContract; a contract is only ever sent or corrected by a person in the app).
      *
      * @remarks Requires the READ scope.
@@ -2028,7 +2037,7 @@ export class GoliathClient extends GoliathClientCore {
     getPlatformStatus: (options?: RequestOptions): Promise<T.GetPlatformStatusQuery> =>
       this.request('getPlatformStatus', undefined, options, { operationType: 'query' }),
     /**
-     * The organization's domains (the ones Goliath serves for its website and sending): domain, hostnames (empty for a sending-only domain), status (ACTIVE, or PENDING while its nameservers are not pointed at us yet), readAt (when Goliath last read its DNS records; null when never), awaitingSnapshot, records being added, and edits that failed in the last 15 minutes with why. Organization admins only (refused otherwise); null while domains are not switched on for the organization.
+     * The organization's domains (the ones Goliath serves for its website and sending): domain, hostnames (empty for a sending-only domain), status (ACTIVE, or PENDING while its nameservers are not pointed at us yet), readAt (when Goliath last read its DNS records; null when never), awaitingSnapshot, records being added, and edits that failed in the last 15 minutes with why. Organization admins only (refused otherwise).
      *
      * @remarks Requires the READ scope.
      */
@@ -5015,7 +5024,7 @@ export class GoliathClient extends GoliathClientCore {
     getWebsiteChange: (variables: T.GetWebsiteChangeQueryVariables, options?: RequestOptions): Promise<T.GetWebsiteChangeQuery> =>
       this.request('getWebsiteChange', variables, options, { operationType: 'query' }),
     /**
-     * The organization's domains and their DNS records as last read: each record's id (what requestDomainDnsChange names), values and `access` (LOCKED: never editable; MAIL: carries email; OPEN), plus edits applying or refused in the last 15 minutes. Org admins; null while domains are off.
+     * The organization's domains and their DNS records as last read: each record's id (what requestDomainDnsChange names), values and `access` (LOCKED: never editable; MAIL: carries email; OPEN), plus edits applying or refused in the last 15 minutes. Org admins.
      *
      * @remarks Requires the READ scope.
      */
@@ -5163,7 +5172,7 @@ export class GoliathClient extends GoliathClientCore {
     createContentTemplateFolder: (variables: T.CreateContentTemplateFolderMutationVariables, options?: IdempotentRequestOptions): Promise<T.CreateContentTemplateFolderMutation> =>
       this.request('createContentTemplateFolder', variables, options, { operationType: 'mutation' }),
     /**
-     * Idempotent "edit": return the existing DRAFT version under this workflow, or clone the live (or most recently paused) version into a fresh DRAFT. Use the returned id with updateWorkflowGraph. A workflow of several lanes (or with a hand-off) answers `graph: null`: read that draft with getWorkflowVersionLanes and save it with updateWorkflowLanes. WEBHOOK SECRETS ARE REDACTED. A `send_webhook_action` step's `config.auth.secret` reads as the literal `__GOLIATH_WEBHOOK_SECRET_REDACTED__` — never the credential, never a value to quote or reason about. Send it BACK UNCHANGED in updateWorkflowGraph to keep the stored secret, and a different string only when the user is deliberately rotating it. Never invent, guess or complete a replacement: that overwrites a working credential. The sentinel on a step with no stored secret behind it (a step you just added, or a graph read so long ago its node ids rotated) is REFUSED: re-read the graph and carry it from the fresh copy.
+     * Idempotent "edit": return the existing DRAFT version under this workflow, or clone the live (or most recently paused) version into a fresh DRAFT. Use the returned id with updateWorkflowGraph. WEBHOOK SECRETS ARE REDACTED. A `send_webhook_action` step's `config.auth.secret` reads as the literal `__GOLIATH_WEBHOOK_SECRET_REDACTED__` — never the credential, never a value to quote or reason about. Send it BACK UNCHANGED in updateWorkflowGraph to keep the stored secret, and a different string only when the user is deliberately rotating it. Never invent, guess or complete a replacement: that overwrites a working credential. The sentinel on a step with no stored secret behind it (a step you just added, or a graph read so long ago its node ids rotated) is REFUSED: re-read the graph and carry it from the fresh copy.
      *
      * @remarks Requires the WRITE scope.
      *
@@ -5310,19 +5319,12 @@ export class GoliathClient extends GoliathClientCore {
     getContentTemplate: (variables: T.GetContentTemplateQueryVariables, options?: RequestOptions): Promise<T.GetContentTemplateQuery> =>
       this.request('getContentTemplate', variables, options, { operationType: 'query' }),
     /**
-     * Fetch one workflow automation by group id: status, versions, the live version, the pending draft and draft validation. `channels` reads ONE version, the most recently PUBLISHED whatever its status now (active, paused or suspended), else the pending draft; null when that graph could not be read, [] when the group has no version. `channelsAcrossVersions` reads every version not deleted, superseded ones and drafts included (never null), so the two differ whenever another version messages on a channel the published one does not. Both name what a version is set up to send on (its message steps once it has any, else its settings, so settings no step uses are not listed), not what is sending: a paused or suspended head answers its channels while sending nothing, so read `status` before calling a workflow actively texting or emailing. `draftValidation.carrierRisk` is the draft's text copy scored for carrier filtering, riskiest first (`isFallback`: the step's backup text). It never blocks the promote: reword a medium or high one with rewriteWorkflowDraftTextStep first. `draftSetupFindings` is advisory too (side effects the person probably did not mean, e.g. a team with nobody active): fix what keeps their intent, tell them the rest. `sendWindow` is the workflow's live SENDING SCHEDULE (a graph `triggerWindow`'s shape plus `timezoneMode`, see updateWorkflowGraph), or null for the platform default (Mon–Fri 09:00–19:00 org time). It belongs to the workflow, not a version: every run reads it on its next send, whichever version it started on. Only updateWorkflowSendWindow changes it; no graph write can. `stepKinds` names step TYPES, not waits or copy: never say a pending draft matches or changes the published one before reading BOTH with getWorkflowVersionGraph (paused: the published one is in `versions`, not `currentVersion`). TRIGGERS ARE NOT THE ONLY WAY IN. Steps in OTHER workflows enroll records into this one: a PROPERTY `create_contact_action` (the contact it creates), a `trigger_contact_workflow_action` (start another workflow), and an EVENT `find_create_contact_action` / `event_find_property_action`. A workflow whose only trigger is {type: "manual"} is normal when it is fed that way: never call it idle or unreachable from its triggers alone. getDeletionImpact(targetKind: WORKFLOW_GROUP, targetId: <this group id>) says whether anything references it: its WORKFLOW_AUTOMATION group counts REFERENCES (each step, trigger or filter in each live version naming this one, so one workflow can count more than once), not names. To see WHICH workflows feed it, scan other workflows' graphs (getWorkflowVersionGraph) for a step naming this group id. TO CHANGE WHAT A WORKFLOW DOES (add a condition, change a trigger, narrow who it acts on), edit its graph: createOrReturnWorkflowDraft → updateWorkflowGraph → promoteWorkflowDraft, then resumeWorkflow if it was paused. Pausing only stops it. E.g. a PROPERTY workflow can require a motivation signal before it creates or texts anyone: a `conditional` step on the `hasSignal` or `propertySignalTypes` property filter fields (listFilterFieldNames lists them) ahead of the `create_contact_action` step. Never tell a user restricting outreach this way needs human review: it is a graph edit. `workflowDiagnosis` (the new workflow engine; null on the old) is what its page says under its header: `line` is the first true cause of people not moving (not live, the account cannot send, people need attention, stalled, behind, nobody got in) with its fix, and `causes` every true one; a null `line` means everyone is moving. Asked why it is not working, where people are stuck or how it is doing, answer in two parts, quoting them: "What's happening" (`line.sentence`, then `line.explain`) and "How to fix it" (`line.howToFix`); read getWorkflowDiagnosis for the stuck groups and turn-aways.
+     * Fetch one workflow automation by group id: status, versions, the live version, the pending draft and draft validation. `channels` reads ONE version, the most recently PUBLISHED whatever its status now (active, paused or suspended), else the pending draft; null when that graph could not be read, [] when the group has no version. `channelsAcrossVersions` reads every version not deleted, superseded ones and drafts included (never null), so the two differ whenever another version messages on a channel the published one does not. Both name what a version is set up to send on (its message steps once it has any, else its settings, so settings no step uses are not listed), not what is sending: a paused or suspended head answers its channels while sending nothing, so read `status` before calling a workflow actively texting or emailing. `draftValidation.carrierRisk` is the draft's text copy scored for carrier filtering, riskiest first (`isFallback`: the step's backup text). It never blocks the promote: reword a medium or high one with rewriteWorkflowDraftTextStep first. `draftSetupFindings` is advisory too (side effects the person probably did not mean, e.g. a team with nobody active): fix what keeps their intent, tell them the rest. `sendWindow` is the workflow's live SENDING SCHEDULE (a graph `triggerWindow`'s shape plus `timezoneMode`, see updateWorkflowGraph), or null for the platform default (Mon–Fri 09:00–19:00 org time). It belongs to the workflow, not a version: every run reads it on its next send, whichever version it started on. Only updateWorkflowSendWindow changes it; no graph write can. `stepKinds` names step TYPES, not waits or copy: never say a pending draft matches or changes the published one before reading BOTH with getWorkflowVersionGraph (paused: the published one is in `versions`, not `currentVersion`). TRIGGERS ARE NOT THE ONLY WAY IN. Steps in OTHER workflows enroll records into this one: a PROPERTY `create_contact_action` (the contact it creates), a `trigger_contact_workflow_action` (start another workflow), and an EVENT `find_create_contact_action` / `event_find_property_action`. A workflow whose only trigger is {type: "manual"} is normal when it is fed that way: never call it idle or unreachable from its triggers alone. getDeletionImpact(targetKind: WORKFLOW_GROUP, targetId: <this group id>) says whether anything references it: its WORKFLOW_AUTOMATION group counts REFERENCES (each step, trigger or filter in each live version naming this one, so one workflow can count more than once), not names. To see WHICH workflows feed it, scan other workflows' graphs (getWorkflowVersionGraph) for a step naming this group id. TO CHANGE WHAT A WORKFLOW DOES (add a condition, change a trigger, narrow who it acts on), edit its graph: createOrReturnWorkflowDraft → updateWorkflowGraph → promoteWorkflowDraft, then resumeWorkflow if it was paused. Pausing only stops it. E.g. a PROPERTY workflow can require a motivation signal before it creates or texts anyone: a `conditional` step on the `hasSignal` or `propertySignalTypes` property filter fields (listFilterFieldNames lists them) ahead of the `create_contact_action` step. Never tell a user restricting outreach this way needs human review: it is a graph edit.
      *
      * @remarks Requires the READ scope.
      */
     getWorkflow: (variables: T.GetWorkflowQueryVariables, options?: RequestOptions): Promise<T.GetWorkflowQuery> =>
       this.request('getWorkflow', variables, options, { operationType: 'query' }),
-    /**
-     * WHY A WORKFLOW IS OR IS NOT WORKING, and where its people are (by group id; new workflow engine only, null on the old one): the read the workflow page draws its step counts and the line under its header from, over every lane and record kind. `line` is the FIRST true cause of people not moving (in order: not live, the account cannot send, people need attention, stalled, behind, nobody got in), with its count, step, biggest reason, one `fix` (its button's words) and `endsAt` where a clock ends people; `causes` holds every true one; null `line`: everyone is moving. Each lane and step: here now split into sending / waiting / needsAttention, and `steps[].reasons` the people there grouped by exact reason, biggest first, each with its sentence and fix (then who left from there in 30 days, by Done group). `starts`: let in and turned away, by reason. The first read for "why isn't my workflow working", "where are people stuck", "how is it doing". Answer in two parts, quoting them: "What's happening" is `line.sentence` then `line.explain`; "How to fix it" is `line.howToFix`, its `fix` offered as that action (a null fix: only Goliath can make it); where RENDER_COMPONENT offers `workflow_diagnosis`, draw it. Someone paused by hand is Waiting, never the problem. Texts sent and replies are getWorkflowStats (by group id): getWorkflowVersionStats cannot read a version drawn as lanes.
-     *
-     * @remarks Requires the READ scope.
-     */
-    getWorkflowDiagnosis: (variables: T.GetWorkflowDiagnosisQueryVariables, options?: RequestOptions): Promise<T.GetWorkflowDiagnosisQuery> =>
-      this.request('getWorkflowDiagnosis', variables, options, { operationType: 'query' }),
     /**
      * Performance summary for one workflow (by group id), lifetime, dry runs excluded: run counts by outcome (active/completed/paused/stopped/failed), messages sent, reply rate with its positive/negative split, bounce rate and last-run time. The headline "how is this automation doing" answer.
      *
@@ -5351,13 +5353,6 @@ export class GoliathClient extends GoliathClientCore {
      */
     getWorkflowVersionGraph: (variables: T.GetWorkflowVersionGraphQueryVariables, options?: RequestOptions): Promise<T.GetWorkflowVersionGraphQuery> =>
       this.request('getWorkflowVersionGraph', variables, options, { operationType: 'query' }),
-    /**
-     * Fetch one Workflows v2 version (`workflowAutomationId`, from getWorkflow.versions/currentVersion/pendingDraft) as the editor draws it: its LANES, one per record type it runs on. Read this when getWorkflowVersionGraph refuses a version as not drawable (WORKFLOW_NOT_DRAWABLE: several lanes, or a hand-off). Returns `workflowGroupId`, `lanes` (superjson `{lanes: [...]}`, in lane order), `readOnlyNodeIds` (steps drawn read-only, in every lane), `updatedAt` (the token updateWorkflowLanes takes as `expectedUpdatedAt`), `createdAt` and `lanePauses` (`{laneId, legId, pausedAt}`, the lanes paused now; `legId` is the old name of `laneId`). A lane is {legId (a save also reads it as laneId, its new name), laneName, domain, config, triggers, nodes, edges, entries} and its own header (workflowAutomationId, name, priority, status, systemCategory, userId, organizationId): one record type's graph (nodes {id, type, config}, edges {id, parentNodeId, childNodeId, config}, as getWorkflowVersionGraph's), its own trigger node, `entries` the ways in at a later step ({id, stepId, triggers, triggerOperator, triggerWindow}). A trigger's `config` takes updateWorkflowGraph's trigger config shapes, for the lane's domain. A `wf_v2_read_only_step` node is a step this editor carries whole: send it back byte for byte. Send each lane back as read, its header included (a lane whose `workflowAutomationId` is missing or not the version being saved is refused, naming its legId), and each trigger with its `createdAt`/`updatedAt` (ISO strings are fine). Webhook secrets read as a sentinel: send it back unchanged. On Workflows v1: WORKFLOWS_V2_NOT_AVAILABLE_HERE.
-     *
-     * @remarks Requires the READ scope.
-     */
-    getWorkflowVersionLanes: (variables: T.GetWorkflowVersionLanesQueryVariables, options?: RequestOptions): Promise<T.GetWorkflowVersionLanesQuery> =>
-      this.request('getWorkflowVersionLanes', variables, options, { operationType: 'query' }),
     /**
      * Performance summary for one VERSION (by workflowAutomationId, from getWorkflow.versions), the shape of getWorkflowStats: compare a new version against the one it replaced. Also `sendingCapacity`: how many of its runs are queued behind sending capacity now (`queuedRuns`), the soonest `nextAttemptAt` and the main `reason` (DAILY_CAP | SEND_WINDOW | WINDOW_LIMIT | OUT_OF_SMS_CREDITS); null when nothing is queued. It tells a workflow that is PACING from one that has stopped.
      *
@@ -5525,15 +5520,6 @@ export class GoliathClient extends GoliathClientCore {
     pauseWorkflow: (variables: T.PauseWorkflowMutationVariables, options?: IdempotentRequestOptions): Promise<T.PauseWorkflowMutation> =>
       this.request('pauseWorkflow', variables, options, { operationType: 'mutation' }),
     /**
-     * Pause ONE lane of a Workflows v2 workflow, as its Pause does: records entering it are held, and pauseInFlightRuns=true also pauses the runs in it (false lets them finish); the rest runs on. the lane's `legId` as getWorkflowVersionLanes returns it, sent as `laneId` (its new name) or `legId`; one the workflow has no lane for is BAD_USER_INPUT "That lane is not part of this workflow." v2 only.
-     *
-     * @remarks Requires the WRITE scope.
-     *
-     * Idempotent: pass `options.idempotencyKey` to make retries safe.
-     */
-    pauseWorkflowLane: (variables: T.PauseWorkflowLaneMutationVariables, options?: IdempotentRequestOptions): Promise<T.PauseWorkflowLaneMutation> =>
-      this.request('pauseWorkflowLane', variables, options, { operationType: 'mutation' }),
-    /**
      * Pause one in-flight run (PENDING or RUNNING → PAUSED). Get run ids from listWorkflowRuns.
      *
      * @remarks Requires the WRITE scope.
@@ -5663,15 +5649,6 @@ export class GoliathClient extends GoliathClientCore {
     resumeWorkflow: (variables: T.ResumeWorkflowMutationVariables, options?: IdempotentRequestOptions): Promise<T.ResumeWorkflowMutation> =>
       this.request('resumeWorkflow', variables, options, { operationType: 'mutation' }),
     /**
-     * Resume ONE paused lane: its held runs continue at their step and send (under a paused workflow, with resumeWorkflow); runs paused for another reason stay paused. Asks the workflow's channels first. the lane's `legId` as getWorkflowVersionLanes returns it, sent as `laneId` (its new name) or `legId`; one the workflow has no lane for is BAD_USER_INPUT "That lane is not part of this workflow." v2 only.
-     *
-     * @remarks Requires the WRITE scope.
-     *
-     * Idempotent: pass `options.idempotencyKey` to make retries safe.
-     */
-    resumeWorkflowLane: (variables: T.ResumeWorkflowLaneMutationVariables, options?: IdempotentRequestOptions): Promise<T.ResumeWorkflowLaneMutation> =>
-      this.request('resumeWorkflowLane', variables, options, { operationType: 'mutation' }),
-    /**
      * Resume one paused run (PAUSED → PENDING) and kick its executor.
      *
      * @remarks Requires the WRITE scope.
@@ -5777,15 +5754,6 @@ export class GoliathClient extends GoliathClientCore {
      */
     updateWorkflowGraph: (variables: T.UpdateWorkflowGraphMutationVariables, options?: IdempotentRequestOptions): Promise<T.UpdateWorkflowGraphMutation> =>
       this.request('updateWorkflowGraph', variables, options, { operationType: 'mutation' }),
-    /**
-     * Save a Workflows v2 DRAFT's lanes, the editor's own save and its validation. Variables: `workflowAutomationId` (the draft version), `workflowLanes` (superjson `{lanes: [...]}`) and `expectedUpdatedAt` (getWorkflowVersionLanes's `updatedAt`; a save since is refused with CONFLICT: re-read and redo). Lanes are saved WHOLE: send every lane from getWorkflowVersionLanes, changed or not; a lane left out of a draft's save is removed. A lane is {legId (a save also reads it as laneId, its new name), laneName, domain, config, triggers, nodes, edges, entries} and its own header (workflowAutomationId, name, priority, status, systemCategory, userId, organizationId): one record type's graph (nodes {id, type, config}, edges {id, parentNodeId, childNodeId, config}, as getWorkflowVersionGraph's), its own trigger node, `entries` the ways in at a later step ({id, stepId, triggers, triggerOperator, triggerWindow}). A trigger's `config` takes updateWorkflowGraph's trigger config shapes, for the lane's domain. A `wf_v2_read_only_step` node is a step this editor carries whole: send it back byte for byte. Send each lane back as read, its header included (a lane whose `workflowAutomationId` is missing or not the version being saved is refused, naming its legId), and each trigger with its `createdAt`/`updatedAt` (ISO strings are fine). What it saves today: a step added to a lane (kept by its `legId`), and a new CONTACT lane with no `triggers` (a new uuid as its `legId`, its steps under its own trigger node); a new lane of any other record needs a way in, unless the save holds other lanes: there it waits for the hand-offs into it. A property lane may add one hand-off to a contact lane the same save adds: an owner-pick step (kind PICK_MOST_LIKELY_OWNER) straight into a hand-off step (kind HAND_OFF), each a `wf_v2_read_only_step` whose config is `{kind, config, childBranches}`, the hand-off's config `{legId}` naming the new lane's legId as sent, the contact lane with no triggers of its own (a lane that already holds an owner pick may add the hand-off alone, straight on from that pick's way on); any other `wf_v2_read_only_step` the draft does not already hold is refused. A save that turns off a lane's text screening or stop-on-reply exit, adds a Contact or Deal lane with less of either than the workflow's other lanes (or a new workflow's defaults), removes a lane that texts or stops on a reply (a lane resent under a new legId removes its stored one), or leaves no step, is refused with the sentence to ask the person; resend with `acknowledgeGraphWeakening: true` only on their yes. Returns the saved lanes and the new `updatedAt`. Read getWorkflow.draftValidation before publishing.
-     *
-     * @remarks Requires the WRITE scope.
-     *
-     * Idempotent: pass `options.idempotencyKey` to make retries safe.
-     */
-    updateWorkflowLanes: (variables: T.UpdateWorkflowLanesMutationVariables, options?: IdempotentRequestOptions): Promise<T.UpdateWorkflowLanesMutation> =>
-      this.request('updateWorkflowLanes', variables, options, { operationType: 'mutation' }),
     /**
      * Set a workflow's priority, which orders its runs and sends against the org's other workflows (higher wins): 1.25 Low, 1.5 Normal (the default), 1.75 High; any other value is refused. Takes a version id (getWorkflow currentVersion.id); applies to the whole workflow at once, live included, and re-orders sends already queued.
      *

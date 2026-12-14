@@ -4,7 +4,7 @@
 
 query · domain `deliveryHealth` · requires the READ scope
 
-The organization's domains (the ones Goliath serves for its website and sending): domain, hostnames (empty for a sending-only domain), status (ACTIVE, or PENDING while its nameservers are not pointed at us yet), readAt (when Goliath last read its DNS records; null when never), awaitingSnapshot, records being added, and edits that failed in the last 15 minutes with why. Organization admins only (refused otherwise); null while domains are not switched on for the organization.
+The organization's domains (the ones Goliath serves for its website and sending): domain, hostnames (empty for a sending-only domain), status (ACTIVE, or PENDING while its nameservers are not pointed at us yet), readAt (when Goliath last read its DNS records; null when never), awaitingSnapshot, records being added, and edits that failed in the last 15 minutes with why. Organization admins only (refused otherwise).
 
 ## Call
 
