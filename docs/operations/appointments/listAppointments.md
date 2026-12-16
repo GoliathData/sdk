@@ -45,6 +45,7 @@ The field tree of the exact selection set the gateway executes (leaf → `true`)
         "startDate": true,
         "endDate": true,
         "timezone": true,
+        "isAllDay": true,
         "location": true,
         "description": true,
         "outcome": true,

@@ -1417,6 +1417,7 @@
               "startDate": true,
               "endDate": true,
               "timezone": true,
+              "isAllDay": true,
               "location": true,
               "description": true,
               "outcome": true,
