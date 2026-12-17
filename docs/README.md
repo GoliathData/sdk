@@ -52,7 +52,7 @@ Transport, retries, typed errors, and idempotency semantics are documented in th
 | `libraryFileRuns` | 5 |
 | `memory` | 1 |
 | `myChats` | 3 |
-| `notifications` | 21 |
+| `notifications` | 22 |
 | `phoneNumbers` | 18 |
 | `pipelineItems` | 55 |
 | `properties` | 47 |

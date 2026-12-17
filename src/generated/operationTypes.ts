@@ -5968,6 +5968,15 @@ export type AddPageToMyHomeMutationVariables = Exact<{
 
 export type AddPageToMyHomeMutation = { __typename?: 'RootMutation', todayMutation?: { __typename?: 'TodayMutation', addPageToMyHome?: { __typename?: 'HomeTileEdit', layoutId: string, tileId?: string | null, added?: boolean | null, tiles: Array<{ __typename?: 'HomeTileSummary', tileId: string, kind: string, pageId?: string | null, size: string, style?: string | null, draft: boolean }> } | null } | null };
 
+export type AddSuggestedHomeWidgetMutationVariables = Exact<{
+  key: Scalars['String']['input'];
+  size: Scalars['String']['input'];
+  style?: InputMaybe<Scalars['String']['input']>;
+  replaceTileId?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+export type AddSuggestedHomeWidgetMutation = { __typename?: 'RootMutation', todayMutation?: { __typename?: 'TodayMutation', addSuggestedHomeWidget?: { __typename?: 'HomeLayout', source: HomeLayoutSource, summaries: Array<{ __typename?: 'HomeTileSummary', tileId: string, kind: string, pageId?: string | null, size: string, style?: string | null, draft: boolean }> } | null } | null };
+
 export type EditMyHomeLayoutMutationVariables = Exact<{
   changes: Array<HomeTileChangeInput> | HomeTileChangeInput;
 }>;

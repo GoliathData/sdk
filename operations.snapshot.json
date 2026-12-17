@@ -4173,6 +4173,19 @@
     "responseShape": "{\"todayMutation\":{\"addPageToMyHome\":{\"layoutId\":true,\"tileId\":true,\"added\":true,\"tiles\":{\"tileId\":true,\"kind\":true,\"pageId\":true,\"size\":true,\"style\":true,\"draft\":true}}}}"
   },
   {
+    "operationId": "addSuggestedHomeWidget",
+    "domain": "notifications",
+    "operationType": "mutation",
+    "requiredScope": "WRITE",
+    "resultCap": null,
+    "rateLimited": false,
+    "idempotent": true,
+    "orgIdVariable": null,
+    "hasAuthorize": false,
+    "variableSignature": "key:String!,size:String!,style:String,replaceTileId:String",
+    "responseShape": "{\"todayMutation\":{\"addSuggestedHomeWidget\":{\"source\":true,\"summaries\":{\"tileId\":true,\"kind\":true,\"pageId\":true,\"size\":true,\"style\":true,\"draft\":true}}}}"
+  },
+  {
     "operationId": "clearOnToday",
     "domain": "notifications",
     "operationType": "mutation",
