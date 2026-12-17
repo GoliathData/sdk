@@ -5925,7 +5925,7 @@
     "orgIdVariable": null,
     "hasAuthorize": false,
     "variableSignature": "type:FilterType!,name:String!,root:JSON!,description:String,folderId:ID,isPrivate:Boolean,isDefault:Boolean,inSavedAreas:Boolean",
-    "responseShape": "{\"filterMutation\":{\"saveFilter\":{\"id\":true,\"name\":true,\"type\":true,\"isPrivate\":true,\"isDefault\":true,\"createdAt\":true,\"warnings\":true}}}"
+    "responseShape": "{\"filterMutation\":{\"saveFilter\":{\"id\":true,\"name\":true,\"type\":true,\"isPrivate\":true,\"isDefault\":true,\"createdAt\":true,\"warnings\":true,\"matches\":{\"count\":true,\"isLowerBound\":true,\"note\":true}}}}"
   },
   {
     "operationId": "searchCities",
@@ -5990,7 +5990,7 @@
     "orgIdVariable": null,
     "hasAuthorize": true,
     "variableSignature": "filterId:ID!,name:String,root:JSON,description:String,folderId:ID,isPrivate:Boolean,inSavedAreas:Boolean",
-    "responseShape": "{\"filterMutation\":{\"updateFilter\":{\"id\":true,\"name\":true,\"type\":true,\"root\":true,\"isPrivate\":true,\"isDefault\":true,\"updatedAt\":true,\"warnings\":true}}}"
+    "responseShape": "{\"filterMutation\":{\"updateFilter\":{\"id\":true,\"name\":true,\"type\":true,\"root\":true,\"isPrivate\":true,\"isDefault\":true,\"updatedAt\":true,\"warnings\":true,\"matches\":{\"count\":true,\"isLowerBound\":true,\"note\":true}}}}"
   },
   {
     "operationId": "createScheduledTask",

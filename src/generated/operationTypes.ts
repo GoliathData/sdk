@@ -6760,7 +6760,7 @@ export type SaveFilterMutationVariables = Exact<{
   inSavedAreas?: InputMaybe<Scalars['Boolean']['input']>;
 }>;
 
-export type SaveFilterMutation = { __typename?: 'RootMutation', filterMutation?: { __typename?: 'FilterMutation', saveFilter?: { __typename?: 'Filter', id: string, name: string, type: FilterType, isPrivate: boolean, isDefault: boolean, createdAt: any, warnings?: Array<string> | null } | null } | null };
+export type SaveFilterMutation = { __typename?: 'RootMutation', filterMutation?: { __typename?: 'FilterMutation', saveFilter?: { __typename?: 'Filter', id: string, name: string, type: FilterType, isPrivate: boolean, isDefault: boolean, createdAt: any, warnings?: Array<string> | null, matches?: { __typename?: 'FilterMatches', count?: number | null, isLowerBound: boolean, note?: string | null } | null } | null } | null };
 
 export type CreateFilterFolderMutationVariables = Exact<{
   scope: FolderScope;
@@ -6796,7 +6796,7 @@ export type UpdateFilterMutationVariables = Exact<{
   inSavedAreas?: InputMaybe<Scalars['Boolean']['input']>;
 }>;
 
-export type UpdateFilterMutation = { __typename?: 'RootMutation', filterMutation?: { __typename?: 'FilterMutation', updateFilter?: { __typename?: 'Filter', id: string, name: string, type: FilterType, root: any, isPrivate: boolean, isDefault: boolean, updatedAt: any, warnings?: Array<string> | null } | null } | null };
+export type UpdateFilterMutation = { __typename?: 'RootMutation', filterMutation?: { __typename?: 'FilterMutation', updateFilter?: { __typename?: 'Filter', id: string, name: string, type: FilterType, root: any, isPrivate: boolean, isDefault: boolean, updatedAt: any, warnings?: Array<string> | null, matches?: { __typename?: 'FilterMatches', count?: number | null, isLowerBound: boolean, note?: string | null } | null } | null } | null };
 
 export type DeleteFilterMutationVariables = Exact<{
   filterId: Scalars['ID']['input'];

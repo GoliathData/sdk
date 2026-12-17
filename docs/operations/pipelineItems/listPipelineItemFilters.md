@@ -4,7 +4,7 @@
 
 query · domain `pipelineItems` · requires the READ scope
 
-List the saved DEAL filters VISIBLE to the key owner: every shared pipeline item filter in the organization plus your own private ones. Metadata plus `criteriaSummary` (its conditions in one line); read one filter's whole tree with getFilter, create one with saveFilter (type: DEAL), change it with updateFilter. Run one with filterPipelineItems. The Pipeline items board in the app has no saved-filter list, so a pipeline item filter lives here, not in a sidebar. Every row carries `userId`, the OWNER: a row whose userId is not the key owner's is a teammate's filter, so say whose it is before changing or deleting it.
+List the saved DEAL filters VISIBLE to the key owner: every shared pipeline item filter in the organization plus your own private ones. Metadata plus `criteriaSummary` (its conditions in one line); read one filter's whole tree with getFilter, create one with saveFilter (type: DEAL), change it with updateFilter. Run one with filterPipelineItems. The app lists them under the pipelines on the Pipelines page. Every row carries `userId`, the OWNER: a row whose userId is not the key owner's is a teammate's filter, so say whose it is before changing or deleting it.
 
 ## Call
 
