@@ -5586,6 +5586,15 @@ export class GoliathClient extends GoliathClientCore {
     recordEventWorkflowPayloadSample: (variables: T.RecordEventWorkflowPayloadSampleMutationVariables, options?: IdempotentRequestOptions): Promise<T.RecordEventWorkflowPayloadSampleMutation> =>
       this.request('recordEventWorkflowPayloadSample', variables, options, { operationType: 'mutation' }),
     /**
+     * Give an EVENT workflow (one started by its webhook) a new webhook URL, by group id, and return it. The old URL is refused from this call on and cannot be brought back, so whatever posts to it (a form, Zapier, a lead vendor) stops starting the workflow until it is pointed at the new one. The workflow, its versions, runs and lead source are unchanged. Org admins only; refused for a workflow that is not EVENT or is deleted. Confirm with the user first, and give them the new URL.
+     *
+     * @remarks Requires the WRITE scope.
+     *
+     * Idempotent: pass `options.idempotencyKey` to make retries safe.
+     */
+    regenerateWorkflowWebhookUrl: (variables: T.RegenerateWorkflowWebhookUrlMutationVariables, options?: IdempotentRequestOptions): Promise<T.RegenerateWorkflowWebhookUrlMutation> =>
+      this.request('regenerateWorkflowWebhookUrl', variables, options, { operationType: 'mutation' }),
+    /**
      * Rename a template folder by id.
      *
      * @remarks Requires the WRITE scope.

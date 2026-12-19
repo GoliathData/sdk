@@ -8315,6 +8315,12 @@ export type RestoreWorkflowMutationVariables = Exact<{
 
 export type RestoreWorkflowMutation = { __typename?: 'RootMutation', workflowAutomationsMutation?: { __typename?: 'WorkflowAutomationsMutation', restoreWorkflowGroup?: { __typename?: 'WorkflowGroup', id: string, name: string, status: WorkflowGroupStatus, archivedAt?: any | null } | null } | null };
 
+export type RegenerateWorkflowWebhookUrlMutationVariables = Exact<{
+  workflowGroupId: Scalars['ID']['input'];
+}>;
+
+export type RegenerateWorkflowWebhookUrlMutation = { __typename?: 'RootMutation', workflowAutomationsMutation?: { __typename?: 'WorkflowAutomationsMutation', regenerateEventWorkflowWebhookUrl?: string | null } | null };
+
 export type TriggerWorkflowRunMutationVariables = Exact<{
   workflowGroupId: Scalars['ID']['input'];
   recordId: Scalars['ID']['input'];

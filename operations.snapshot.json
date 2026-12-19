@@ -8385,6 +8385,19 @@
     "responseShape": "{\"workflowAutomationsMutation\":{\"recordEventWorkflowPayloadSample\":{\"id\":true,\"source\":true,\"receivedAt\":true}}}"
   },
   {
+    "operationId": "regenerateWorkflowWebhookUrl",
+    "domain": "workflows",
+    "operationType": "mutation",
+    "requiredScope": "WRITE",
+    "resultCap": null,
+    "rateLimited": false,
+    "idempotent": true,
+    "orgIdVariable": null,
+    "hasAuthorize": false,
+    "variableSignature": "workflowGroupId:ID!",
+    "responseShape": "{\"workflowAutomationsMutation\":{\"regenerateEventWorkflowWebhookUrl\":true}}"
+  },
+  {
     "operationId": "renameContentTemplateFolder",
     "domain": "workflows",
     "operationType": "mutation",

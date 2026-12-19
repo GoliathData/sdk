@@ -2,7 +2,7 @@
 
 # Operation catalog — @goliathdata/sdk
 
-667 operations across 33 domains — small enough to read whole. One line each:
+668 operations across 33 domains — small enough to read whole. One line each:
 
 `operationId` (type, required scope) [flags] — what it does
 
@@ -751,6 +751,7 @@ Full detail per operation (variables, call example, gateway notes, response shap
 - `previewWorkflowTableLookup` (query, READ) — Call this before you say which row, or which value, a named contact, property, pipeline item or appointment gets from a table: a county or key guessed from an address is not the answer. Which row of one Workflow Table a run on a record would use, and each column's value by `columnId` (names from getWorkflowTable): `input` takes `workflowTableId` and a `contactId`, `propertyId`, `pipelineItemId` or `appointmentId`, resolved exactly as a workflow run resolves it (fallback levels, ranges, composite keys). `match` DEFAULT means no key matched and the default row answered; NONE means nothing answered. `missingSubjects` names records the key needed and the record could not reach. Same gate as the rows.
 - `promoteWorkflowDraft` (mutation, WRITE) [idempotent] — Ship it: promote the workflow's current DRAFT to ACTIVE (live). `existingMatches` ({count, isLowerBound}; null when the trigger is not a single contact filter; count null when it could not be counted) is the contacts that match the trigger now and are not in this workflow: publishing enrolled none of them, a MATCH trigger can still enroll each the next time that contact changes, and enrollInWorkflow can enroll them now, on the person's yes. MIGRATE (default) moves in-flight runs to the new version: on a kept step they continue with the new copy, on a removed step they finish, held by a pause they wake. PAUSE keeps them on the old version, whose copy they send if resumed. Fails without a valid draft (see getWorkflow.draftValidation).
 - `recordEventWorkflowPayloadSample` (mutation, WRITE) [idempotent] — Save an example payload (a JSON object, what the sender would POST) on an EVENT workflow, so its fields can be mapped before anything arrives. Starts no run, sends nothing, leaves the graph alone. Refused on a workflow the key owner cannot edit.
+- `regenerateWorkflowWebhookUrl` (mutation, WRITE) [idempotent] — Give an EVENT workflow (one started by its webhook) a new webhook URL, by group id, and return it. The old URL is refused from this call on and cannot be brought back, so whatever posts to it (a form, Zapier, a lead vendor) stops starting the workflow until it is pointed at the new one. The workflow, its versions, runs and lead source are unchanged. Org admins only; refused for a workflow that is not EVENT or is deleted. Confirm with the user first, and give them the new URL.
 - `renameContentTemplateFolder` (mutation, WRITE) [idempotent] — Rename a template folder by id.
 - `renameWorkflow` (mutation, WRITE) [idempotent] — Rename a workflow version (by workflowAutomationId) and optionally update its description. The workflow list shows the display version's name.
 - `renameWorkflowFolder` (mutation, WRITE) [idempotent] — Rename a workflow folder by folderId. Duplicate sibling names are rejected rather than merging subtrees.

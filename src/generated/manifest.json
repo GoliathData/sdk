@@ -29480,6 +29480,31 @@
       }
     },
     {
+      "operationId": "regenerateWorkflowWebhookUrl",
+      "domain": "workflows",
+      "operationType": "mutation",
+      "requiredScope": "WRITE",
+      "description": "Give an EVENT workflow (one started by its webhook) a new webhook URL, by group id, and return it. The old URL is refused from this call on and cannot be brought back, so whatever posts to it (a form, Zapier, a lead vendor) stops starting the workflow until it is pointed at the new one. The workflow, its versions, runs and lead source are unchanged. Org admins only; refused for a workflow that is not EVENT or is deleted. Confirm with the user first, and give them the new URL.",
+      "resultCap": null,
+      "rateLimited": false,
+      "idempotent": true,
+      "orgIdVariable": null,
+      "hasAuthorize": false,
+      "variables": [
+        {
+          "name": "workflowGroupId",
+          "type": "ID!",
+          "required": true,
+          "defaultValue": null
+        }
+      ],
+      "responseShape": {
+        "workflowAutomationsMutation": {
+          "regenerateEventWorkflowWebhookUrl": true
+        }
+      }
+    },
+    {
       "operationId": "renameContentTemplateFolder",
       "domain": "workflows",
       "operationType": "mutation",
