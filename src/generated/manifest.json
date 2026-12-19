@@ -5367,7 +5367,7 @@
       "domain": "contacts",
       "operationType": "mutation",
       "requiredScope": "WRITE",
-      "description": "Add a text note to a contact, synchronously (getContact returns it at once). The response is the OWNING CONTACT, not the note (`id` and `name` are the contact's), so report the name it gives back, never the name you searched for. They differ more often than they look: contactId usually comes from a findContacts search, which ranks and can return a near match for a name with no exact one. A run that wrote to the top row and told the user the note landed on the searched name has reported a record it did not touch, which nothing downstream catches. If the echoed name is not the contact the user named, say so and offer to move the note. Returns no noteId: re-read getContact notes[] for one (see editContactNote).",
+      "description": "Add a text note to a contact, synchronously (getContact returns it at once). The response is the OWNING CONTACT (`id` and `name` are the contact's), so report the name it gives back, never the name you searched for. They differ more often than they look: contactId usually comes from a findContacts search, which ranks and can return a near match for a name with no exact one. A run that wrote to the top row and told the user the note landed on the searched name has reported a record it did not touch, which nothing downstream catches. If the echoed name is not the contact the user named, say so and offer to move the note. Its `writtenNote.id` is the note this call saved: pin, edit or delete THAT id, never a note picked from getContact notes[], whose pinned notes come first.",
       "resultCap": null,
       "rateLimited": false,
       "idempotent": true,
@@ -5391,7 +5391,10 @@
         "noteMutation": {
           "createNote": {
             "id": true,
-            "name": true
+            "name": true,
+            "writtenNote": {
+              "id": true
+            }
           }
         }
       }
@@ -6578,7 +6581,7 @@
       "domain": "contacts",
       "operationType": "mutation",
       "requiredScope": "WRITE",
-      "description": "Rewrite an existing note's body (by noteId). REVERSIBLE: the note keeps its id and timeline position, so a wrong edit can be edited again, and no permission is needed when the user asked for a correction. Pass the FULL replacement body: it replaces the text, it does not append. noteIds come from getContact (notes[]) or a NOTE entry's note payload in listContactActivities; addContactNote returns none, so re-read the contact for the note you just wrote. The response echoes the saved body and updatedAt plus the owning contact (id + name): quote the corrected text back rather than assume it took. Only a note the key owner wrote, unless they are a team admin; a note whose `author.kind` is AI is someone else's, so a NON-ADMIN key is refused on one: check the author before offering to correct a note.",
+      "description": "Rewrite an existing note's body (by noteId). REVERSIBLE: the note keeps its id and timeline position, so a wrong edit can be edited again, and no permission is needed when the user asked for a correction. Pass the FULL replacement body: it replaces the text, it does not append. noteIds come from getContact (notes[]) or a NOTE entry's note payload in listContactActivities; for the note you just wrote, addContactNote's `writtenNote.id`. The response echoes the saved body and updatedAt plus the owning contact (id + name): quote the corrected text back rather than assume it took. Only a note the key owner wrote, unless they are a team admin; a note whose `author.kind` is AI is someone else's, so a NON-ADMIN key is refused on one: check the author before offering to correct a note.",
       "resultCap": null,
       "rateLimited": false,
       "idempotent": true,

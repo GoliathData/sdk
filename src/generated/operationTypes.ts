@@ -1516,7 +1516,10 @@ export type ImportContactNoteInput = {
    * the existing note.
    */
   externalId: Scalars['String']['input'];
-  /** Internal notes are hidden from shared-contact viewers. Defaults to false. */
+  /**
+   * Hides the note from everyone in the business, its admins included: only Goliath staff can read a hidden note.
+   * Defaults to false.
+   */
   isInternal?: InputMaybe<Scalars['Boolean']['input']>;
   /**
    * Optional structured provenance from the source system (e.g. an Aircall call
@@ -4567,7 +4570,7 @@ export type AddContactNoteMutationVariables = Exact<{
   body: Scalars['String']['input'];
 }>;
 
-export type AddContactNoteMutation = { __typename?: 'RootMutation', noteMutation?: { __typename?: 'NoteMutation', createNote?: { __typename?: 'Contact', id: string, name?: string | null } | null } | null };
+export type AddContactNoteMutation = { __typename?: 'RootMutation', noteMutation?: { __typename?: 'NoteMutation', createNote?: { __typename?: 'Contact', id: string, name?: string | null, writtenNote?: { __typename?: 'Note', id: string } | null } | null } | null };
 
 export type EditContactNoteMutationVariables = Exact<{
   noteId: Scalars['ID']['input'];

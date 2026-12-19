@@ -4,7 +4,7 @@
 
 mutation · domain `contacts` · requires the WRITE scope
 
-Add a text note to a contact, synchronously (getContact returns it at once). The response is the OWNING CONTACT, not the note (`id` and `name` are the contact's), so report the name it gives back, never the name you searched for. They differ more often than they look: contactId usually comes from a findContacts search, which ranks and can return a near match for a name with no exact one. A run that wrote to the top row and told the user the note landed on the searched name has reported a record it did not touch, which nothing downstream catches. If the echoed name is not the contact the user named, say so and offer to move the note. Returns no noteId: re-read getContact notes[] for one (see editContactNote).
+Add a text note to a contact, synchronously (getContact returns it at once). The response is the OWNING CONTACT (`id` and `name` are the contact's), so report the name it gives back, never the name you searched for. They differ more often than they look: contactId usually comes from a findContacts search, which ranks and can return a near match for a name with no exact one. A run that wrote to the top row and told the user the note landed on the searched name has reported a record it did not touch, which nothing downstream catches. If the echoed name is not the contact the user named, say so and offer to move the note. Its `writtenNote.id` is the note this call saved: pin, edit or delete THAT id, never a note picked from getContact notes[], whose pinned notes come first.
 
 ## Call
 
@@ -36,7 +36,10 @@ The field tree of the exact selection set the gateway executes (leaf → `true`)
   "noteMutation": {
     "createNote": {
       "id": true,
-      "name": true
+      "name": true,
+      "writtenNote": {
+        "id": true
+      }
     }
   }
 }

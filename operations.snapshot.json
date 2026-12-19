@@ -1570,7 +1570,7 @@
     "orgIdVariable": null,
     "hasAuthorize": true,
     "variableSignature": "contactId:ID!,body:String!",
-    "responseShape": "{\"noteMutation\":{\"createNote\":{\"id\":true,\"name\":true}}}"
+    "responseShape": "{\"noteMutation\":{\"createNote\":{\"id\":true,\"name\":true,\"writtenNote\":{\"id\":true}}}}"
   },
   {
     "operationId": "addContactNotes",
