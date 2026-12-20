@@ -824,6 +824,8 @@ export type CreatePipelineItemInput = {
   customFieldValues?: InputMaybe<Array<PipelineItemCustomFieldValueInput>>;
   description?: InputMaybe<Scalars['String']['input']>;
   fileIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** The deal owner (`agent`), one of `userIds`. Left out, it is the creator when they are on the deal, else the first of `userIds`. */
+  ownerUserId?: InputMaybe<Scalars['ID']['input']>;
   participantSplits?: InputMaybe<Array<PipelineItemParticipantSplitInput>>;
   priceCents?: InputMaybe<Scalars['BigInt']['input']>;
   propertyIds?: InputMaybe<Array<Scalars['ID']['input']>>;
