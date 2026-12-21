@@ -85,7 +85,7 @@ export class GoliathClient extends GoliathClientCore {
     disconnectSmrtPhone: (options?: IdempotentRequestOptions): Promise<T.DisconnectSmrtPhoneMutation> =>
       this.request('disconnectSmrtPhone', undefined, options, { operationType: 'mutation' }),
     /**
-     * In-app settings page URLs where a human connects an email account (Google/Microsoft) or sets up Twilio phone numbers for calling/SMS. Those setup flows are NOT available through this API — when a user asks for email or phone/Twilio integration, send them the matching link to complete it in the Goliath app.
+     * In-app settings page URLs where a human connects an email account (Google/Microsoft) or sets up Twilio phone numbers for calling/SMS. Those setup flows are NOT available through this API — when a user asks for email or phone/Twilio integration, send them the matching link to complete it in the Goliath app. Slack, CallTools, Enzo, ReadyMode and smrtPhone connect for the whole organization, so only an organization ADMIN connects them (getMyProfile.organizationRole): a member is told to ask one, never sent to press their card.
      *
      * @remarks Requires the READ scope.
      */
