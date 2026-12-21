@@ -7722,6 +7722,19 @@
     "responseShape": "{\"workflowAutomationsMutation\":{\"bulkStopWorkflowRuns\":{\"transitionedCount\":true,\"skippedCount\":true}}}"
   },
   {
+    "operationId": "cancelDailyCapHeldWorkflowSends",
+    "domain": "workflows",
+    "operationType": "mutation",
+    "requiredScope": "WRITE",
+    "resultCap": null,
+    "rateLimited": false,
+    "idempotent": true,
+    "orgIdVariable": null,
+    "hasAuthorize": true,
+    "variableSignature": "workflowAutomationIds:[ID!]!,queuedBefore:DateTime",
+    "responseShape": "{\"workflowAutomationsMutation\":{\"cancelDailyCapHeldWorkflowSends\":{\"cancelledCount\":true,\"notCancelledCount\":true,\"moreHeld\":true,\"queuedBefore\":true}}}"
+  },
+  {
     "operationId": "createContentTemplate",
     "domain": "workflows",
     "operationType": "mutation",

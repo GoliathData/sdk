@@ -8389,6 +8389,13 @@ export type BulkStopWorkflowRunsMutationVariables = Exact<{
 
 export type BulkStopWorkflowRunsMutation = { __typename?: 'RootMutation', workflowAutomationsMutation?: { __typename?: 'WorkflowAutomationsMutation', bulkStopWorkflowRuns?: { __typename?: 'BulkWorkflowRunActionResult', transitionedCount: number, skippedCount: number } | null } | null };
 
+export type CancelDailyCapHeldWorkflowSendsMutationVariables = Exact<{
+  workflowAutomationIds: Array<Scalars['ID']['input']> | Scalars['ID']['input'];
+  queuedBefore?: InputMaybe<Scalars['DateTime']['input']>;
+}>;
+
+export type CancelDailyCapHeldWorkflowSendsMutation = { __typename?: 'RootMutation', workflowAutomationsMutation?: { __typename?: 'WorkflowAutomationsMutation', cancelDailyCapHeldWorkflowSends?: { __typename?: 'CancelDailyCapHeldWorkflowSendsResult', cancelledCount: number, notCancelledCount: number, moreHeld: boolean, queuedBefore: any } | null } | null };
+
 export type SetSkipTraceDailyCapMutationVariables = Exact<{
   dailyCap: Scalars['Int']['input'];
 }>;

@@ -5163,6 +5163,15 @@ export class GoliathClient extends GoliathClientCore {
     bulkStopWorkflowRuns: (variables: T.BulkStopWorkflowRunsMutationVariables, options?: IdempotentRequestOptions): Promise<T.BulkStopWorkflowRunsMutation> =>
       this.request('bulkStopWorkflowRuns', variables, options, { operationType: 'mutation' }),
     /**
+     * Cancel the texts of chosen workflow versions (workflowAutomationId, at most 20) that a spent daily texting limit is holding, at most 100 a call. Each is recorded as skipped in its run's history and the run moves on to its next step; runs stay enrolled and workflows are unchanged. Texts waiting on sending hours or credits are left alone. Only texts queued by queuedBefore (default: now) are taken, so the next step's texts of those runs are not: while moreHeld is true, call again passing the returned queuedBefore. notCancelledCount counts texts that started sending meanwhile.
+     *
+     * @remarks Requires the WRITE scope.
+     *
+     * Idempotent: pass `options.idempotencyKey` to make retries safe.
+     */
+    cancelDailyCapHeldWorkflowSends: (variables: T.CancelDailyCapHeldWorkflowSendsMutationVariables, options?: IdempotentRequestOptions): Promise<T.CancelDailyCapHeldWorkflowSendsMutation> =>
+      this.request('cancelDailyCapHeldWorkflowSends', variables, options, { operationType: 'mutation' }),
+    /**
      * Create a reusable template. type is EMAIL | SMS | NOTE | TASK | TASK_SET. The nested input carries name, bodyContent (merge fields and [a|b] spintax allowed) and subjectContent (email only). Its merge fields are the vocabulary of WHATEVER NODE renders it, since a template has no domain of its own: from a CONTACT node or applyTaskTemplate, the CONTACT vocabulary listed under updateWorkflowGraph ({{firstName}}, {{contactPropertyAddress}}, {{userFirstName}}, …); from an APPOINTMENT text node, that PLUS the appointment fields ({{appointmentStartTime}}, …). Quote merge fields to the person as [First name], not raw keys, unless they check spelling. Keys match EXACTLY and case-sensitively, with no dotted or snake_case form: {{merge_fields}} and {{contact.firstName}} send the literal braces. TASK (the checklist/SOP step under Automations → Templates) takes input.taskConfig; bodyContent holds the task description and the due date is RELATIVE, resolved when applied. TASK_SET is a whole SOP: bodyContent "", no taskConfig, and input.taskSetSteps of 1–25 steps (their rules are on the input shape), applied in one call with applyTaskSet.
      *
      * @remarks Requires the WRITE scope.

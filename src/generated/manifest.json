@@ -27262,6 +27262,42 @@
       }
     },
     {
+      "operationId": "cancelDailyCapHeldWorkflowSends",
+      "domain": "workflows",
+      "operationType": "mutation",
+      "requiredScope": "WRITE",
+      "description": "Cancel the texts of chosen workflow versions (workflowAutomationId, at most 20) that a spent daily texting limit is holding, at most 100 a call. Each is recorded as skipped in its run's history and the run moves on to its next step; runs stay enrolled and workflows are unchanged. Texts waiting on sending hours or credits are left alone. Only texts queued by queuedBefore (default: now) are taken, so the next step's texts of those runs are not: while moreHeld is true, call again passing the returned queuedBefore. notCancelledCount counts texts that started sending meanwhile.",
+      "resultCap": null,
+      "rateLimited": false,
+      "idempotent": true,
+      "orgIdVariable": null,
+      "hasAuthorize": true,
+      "variables": [
+        {
+          "name": "workflowAutomationIds",
+          "type": "[ID!]!",
+          "required": true,
+          "defaultValue": null
+        },
+        {
+          "name": "queuedBefore",
+          "type": "DateTime",
+          "required": false,
+          "defaultValue": null
+        }
+      ],
+      "responseShape": {
+        "workflowAutomationsMutation": {
+          "cancelDailyCapHeldWorkflowSends": {
+            "cancelledCount": true,
+            "notCancelledCount": true,
+            "moreHeld": true,
+            "queuedBefore": true
+          }
+        }
+      }
+    },
+    {
       "operationId": "createContentTemplate",
       "domain": "workflows",
       "operationType": "mutation",
