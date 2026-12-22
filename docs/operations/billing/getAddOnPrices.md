@@ -4,7 +4,7 @@
 
 query · domain `billing` · requires the READ scope
 
-The monthly price of one extra seat, in cents, live from Stripe. Quote it, then hand over getSeatsPurchaseUrl.
+The monthly price of one extra seat, in cents, live from Stripe. Asked the price, quote it. An agent that holds file_with_support files a seat change there; any other agent hands over getSeatsPurchaseUrl.
 
 ## Call
 

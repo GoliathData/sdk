@@ -4,7 +4,7 @@
 
 query · domain `billing` · requires the READ scope
 
-Every plan on sale: monthly and annual (whole-year) price, and what each includes per month. Quote *Formatted; never divide *Cents. Starter is monthly only and on sale only when getPlanCatalog lists STARTER; a 0 Starter price means not on sale, never free. Current plan: getBillingSummary; plans change on Billing & Plans.
+Every plan on sale: monthly and annual (whole-year) price, and what each includes per month. Quote *Formatted; never divide *Cents. Starter is monthly only and on sale only when getPlanCatalog lists STARTER; a 0 Starter price means not on sale, never free. Current plan: getBillingSummary; an agent that holds file_with_support files a plan change there; for any other agent, plans change on Billing & Plans.
 
 ## Call
 

@@ -499,7 +499,7 @@ export class GoliathClient extends GoliathClientCore {
     checkBillingAction: (variables: T.CheckBillingActionQueryVariables, options?: RequestOptions): Promise<T.CheckBillingActionQuery> =>
       this.request('checkBillingAction', variables, options, { operationType: 'query' }),
     /**
-     * The monthly price of one extra seat, in cents, live from Stripe. Quote it, then hand over getSeatsPurchaseUrl.
+     * The monthly price of one extra seat, in cents, live from Stripe. Asked the price, quote it. An agent that holds file_with_support files a seat change there; any other agent hands over getSeatsPurchaseUrl.
      *
      * @remarks Requires the READ scope.
      */
@@ -569,14 +569,14 @@ export class GoliathClient extends GoliathClientCore {
     getPhoneNumbersPurchaseUrl: (options?: RequestOptions): Promise<T.GetPhoneNumbersPurchaseUrlQuery> =>
       this.request('getPhoneNumbersPurchaseUrl', undefined, options, { operationType: 'query' }),
     /**
-     * Every plan on sale: monthly and annual (whole-year) price, and what each includes per month. Quote *Formatted; never divide *Cents. Starter is monthly only and on sale only when getPlanCatalog lists STARTER; a 0 Starter price means not on sale, never free. Current plan: getBillingSummary; plans change on Billing & Plans.
+     * Every plan on sale: monthly and annual (whole-year) price, and what each includes per month. Quote *Formatted; never divide *Cents. Starter is monthly only and on sale only when getPlanCatalog lists STARTER; a 0 Starter price means not on sale, never free. Current plan: getBillingSummary; an agent that holds file_with_support files a plan change there; for any other agent, plans change on Billing & Plans.
      *
      * @remarks Requires the READ scope.
      */
     getPlanCatalog: (options?: RequestOptions): Promise<T.GetPlanCatalogQuery> =>
       this.request('getPlanCatalog', undefined, options, { operationType: 'query' }),
     /**
-     * The in-app Billing page URL where a person buys extra seats. Seats are bought there by the person, never from chat: that is policy, not a missing piece, so nothing is filed; name the seat price and send this link. Decide "at cap" from getBillingSummary's `extraSeats.seatsUsed` vs `extraSeats.seatsCap` (total, purchased seats included), never the plan-only `featureLimits.seatsCap`. Price: getAddOnPrices.
+     * The in-app Billing page URL where a person buys extra seats. An agent that holds file_with_support files a seat change there and never sends this link; any other agent names the seat price and sends it. Decide "at cap" from getBillingSummary's `extraSeats.seatsUsed` vs `extraSeats.seatsCap` (total, purchased seats included), never the plan-only `featureLimits.seatsCap`. Price: getAddOnPrices.
      *
      * @remarks Requires the READ scope.
      */
