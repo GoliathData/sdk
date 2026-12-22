@@ -15883,6 +15883,16 @@
                 },
                 "phoneLineIds": true
               },
+              "nextSteps": {
+                "targetKind": true,
+                "ringSeconds": true,
+                "externalE164": true,
+                "specificUser": {
+                  "id": true,
+                  "name": true
+                },
+                "phoneLineIds": true
+              },
               "schedule": {
                 "timezone": true,
                 "days": {
@@ -15911,7 +15921,7 @@
       "domain": "phoneNumbers",
       "operationType": "query",
       "requiredScope": "READ",
-      "description": "Who answers an inbound call or text: the call routing shown on the call routing page (Settings → Phone → Routing), and who gets a new contact. `orgDefaultRingPolicy` is the default every line follows unless it has its own (null = none configured): `humanStage` is who rings first (`targetKind` LINE_OWNER the number's own user, SPECIFIC_USER one teammate, TEAM the teammates in `teamUserIds`, ORG_USER_ROTATION a rotation of lines, EXTERNAL or AREA_CODE_MAP forwarding; a null humanStage means nobody rings and the AI pickup answers at once), for `ringSeconds`, only inside its `schedule` (null = always); `aiStage` is the AI employees that pick up a missed call, in `rotation` (no AI answers only when it is empty or every one has `canAnswerCalls` false). `defaultInboundIntakePolicy` is who gets a NEW contact created by inbound traffic. Each line lists its owner and `ringPolicyId` / `assignmentPolicyId` (null = follows the default); read a line's own policy with getPhoneLineRingPolicy. Change a ring policy with setOrgDefaultRingPolicy or setPhoneLineRingPolicy.",
+      "description": "Who answers an inbound call or text: the call routing shown on the call routing page (Settings → Phone → Routing), and who gets a new contact. `orgDefaultRingPolicy` is the default every line follows unless it has its own (null = none configured): `humanStage` is who rings first (`targetKind` LINE_OWNER the number's own user, SPECIFIC_USER one teammate, TEAM the teammates in `teamUserIds`, ORG_USER_ROTATION a rotation of lines, EXTERNAL or AREA_CODE_MAP forwarding; a null humanStage means nobody rings and the AI pickup answers at once), for `ringSeconds`, only inside its `schedule` (null = always), then each of `nextSteps` in order; `aiStage` is the AI employees that pick up a missed call, in `rotation` (no AI answers only when it is empty or every one has `canAnswerCalls` false). `defaultInboundIntakePolicy` is who gets a NEW contact created by inbound traffic. Each line lists its owner and `ringPolicyId` / `assignmentPolicyId` (null = follows the default); read a line's own policy with getPhoneLineRingPolicy. Change a ring policy with setOrgDefaultRingPolicy or setPhoneLineRingPolicy.",
       "resultCap": null,
       "rateLimited": false,
       "idempotent": false,
@@ -15936,6 +15946,16 @@
               "areaCodeForwardingMap": true,
               "ownerlessStep": {
                 "targetKind": true,
+                "externalE164": true,
+                "specificUser": {
+                  "id": true,
+                  "name": true
+                },
+                "phoneLineIds": true
+              },
+              "nextSteps": {
+                "targetKind": true,
+                "ringSeconds": true,
                 "externalE164": true,
                 "specificUser": {
                   "id": true,
@@ -16192,7 +16212,7 @@
       "domain": "phoneNumbers",
       "operationType": "mutation",
       "requiredScope": "WRITE",
-      "description": "Replace the org's default call routing (every line without its own): humanStage (targetKind, ringSeconds 5 to 60, its target, an optional schedule) then aiStage (AI employees whose calls are on, SINGLE or ROUND_ROBIN). It saves the WHOLE policy, so read it first with getPhoneRouting and send it back changed; an omitted schedule or area-code map keeps what is saved. policy null deletes the default. Say the new path in plain words; it changes who picks up the org's calls from the next call on.",
+      "description": "Replace the org's default call routing (every line without its own): humanStage (targetKind, ringSeconds 5 to 60, its target, an optional schedule) then aiStage (AI employees whose calls are on, SINGLE or ROUND_ROBIN). It saves the WHOLE policy, so read it first with getPhoneRouting and send it back changed; inside a humanStage you send, an omitted schedule, areaCodeForwardingMap, ownerlessStep or nextSteps keeps what is saved, and null clears it. Leaving out aiStage removes the AI pickup, and leaving out humanStage removes the ring with its hours and rules. Outside a saved schedule this policy rings nobody: the AI pickup answers, and with none the call ends at once (a returning caller can still ring the teammate who called them). For a ring at all hours send schedule null. The reply is the whole policy now saved: check it before you say what callers get. policy null deletes the default. Say the new path in plain words; it changes who picks up the org's calls from the next call on.",
       "resultCap": null,
       "rateLimited": false,
       "idempotent": true,
@@ -16209,7 +16229,57 @@
       "responseShape": {
         "ringPolicyMutation": {
           "setOrgDefaultRingPolicy": {
-            "id": true
+            "id": true,
+            "humanStage": {
+              "targetKind": true,
+              "ringSeconds": true,
+              "externalE164": true,
+              "specificUser": {
+                "id": true,
+                "name": true
+              },
+              "phoneLineIds": true,
+              "teamUserIds": true,
+              "ringAllTeamMembers": true,
+              "areaCodeForwardingMap": true,
+              "ownerlessStep": {
+                "targetKind": true,
+                "externalE164": true,
+                "specificUser": {
+                  "id": true,
+                  "name": true
+                },
+                "phoneLineIds": true
+              },
+              "nextSteps": {
+                "targetKind": true,
+                "ringSeconds": true,
+                "externalE164": true,
+                "specificUser": {
+                  "id": true,
+                  "name": true
+                },
+                "phoneLineIds": true
+              },
+              "schedule": {
+                "timezone": true,
+                "days": {
+                  "day": true,
+                  "open": true,
+                  "close": true,
+                  "enabled": true
+                }
+              }
+            },
+            "aiStage": {
+              "agents": {
+                "id": true,
+                "name": true,
+                "canAnswerCalls": true,
+                "cannotAnswerReason": true
+              },
+              "rotation": true
+            }
           }
         }
       }
@@ -16253,7 +16323,7 @@
       "domain": "phoneNumbers",
       "operationType": "mutation",
       "requiredScope": "WRITE",
-      "description": "Replace one line's own call routing, shaped as setOrgDefaultRingPolicy's (read it with getPhoneLineRingPolicy first). policy null deletes it and the line follows the org default. Say the new path in plain words.",
+      "description": "Replace one line's own call routing, shaped as setOrgDefaultRingPolicy's (read it with getPhoneLineRingPolicy first): inside a humanStage you send, an omitted schedule, areaCodeForwardingMap, ownerlessStep or nextSteps keeps what is saved and null clears it; leaving out aiStage or humanStage itself removes that stage; the reply is the whole policy now saved. policy null deletes it and the line follows the org default. Say the new path in plain words.",
       "resultCap": null,
       "rateLimited": false,
       "idempotent": true,
@@ -16276,7 +16346,57 @@
       "responseShape": {
         "ringPolicyMutation": {
           "setPhoneLineRingPolicy": {
-            "id": true
+            "id": true,
+            "humanStage": {
+              "targetKind": true,
+              "ringSeconds": true,
+              "externalE164": true,
+              "specificUser": {
+                "id": true,
+                "name": true
+              },
+              "phoneLineIds": true,
+              "teamUserIds": true,
+              "ringAllTeamMembers": true,
+              "areaCodeForwardingMap": true,
+              "ownerlessStep": {
+                "targetKind": true,
+                "externalE164": true,
+                "specificUser": {
+                  "id": true,
+                  "name": true
+                },
+                "phoneLineIds": true
+              },
+              "nextSteps": {
+                "targetKind": true,
+                "ringSeconds": true,
+                "externalE164": true,
+                "specificUser": {
+                  "id": true,
+                  "name": true
+                },
+                "phoneLineIds": true
+              },
+              "schedule": {
+                "timezone": true,
+                "days": {
+                  "day": true,
+                  "open": true,
+                  "close": true,
+                  "enabled": true
+                }
+              }
+            },
+            "aiStage": {
+              "agents": {
+                "id": true,
+                "name": true,
+                "canAnswerCalls": true,
+                "cannotAnswerReason": true
+              },
+              "rotation": true
+            }
           }
         }
       }

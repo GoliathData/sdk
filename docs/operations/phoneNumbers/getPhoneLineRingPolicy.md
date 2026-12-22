@@ -55,6 +55,16 @@ The field tree of the exact selection set the gateway executes (leaf → `true`)
           },
           "phoneLineIds": true
         },
+        "nextSteps": {
+          "targetKind": true,
+          "ringSeconds": true,
+          "externalE164": true,
+          "specificUser": {
+            "id": true,
+            "name": true
+          },
+          "phoneLineIds": true
+        },
         "schedule": {
           "timezone": true,
           "days": {

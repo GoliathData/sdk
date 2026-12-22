@@ -4521,7 +4521,7 @@
     "orgIdVariable": null,
     "hasAuthorize": true,
     "variableSignature": "phoneLineId:ID!",
-    "responseShape": "{\"ringPolicyQuery\":{\"phoneLineRingPolicy\":{\"id\":true,\"humanStage\":{\"targetKind\":true,\"ringSeconds\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true,\"teamUserIds\":true,\"ringAllTeamMembers\":true,\"areaCodeForwardingMap\":true,\"ownerlessStep\":{\"targetKind\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true},\"schedule\":{\"timezone\":true,\"days\":{\"day\":true,\"open\":true,\"close\":true,\"enabled\":true}}},\"aiStage\":{\"agents\":{\"id\":true,\"name\":true,\"canAnswerCalls\":true,\"cannotAnswerReason\":true},\"rotation\":true}}}}"
+    "responseShape": "{\"ringPolicyQuery\":{\"phoneLineRingPolicy\":{\"id\":true,\"humanStage\":{\"targetKind\":true,\"ringSeconds\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true,\"teamUserIds\":true,\"ringAllTeamMembers\":true,\"areaCodeForwardingMap\":true,\"ownerlessStep\":{\"targetKind\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true},\"nextSteps\":{\"targetKind\":true,\"ringSeconds\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true},\"schedule\":{\"timezone\":true,\"days\":{\"day\":true,\"open\":true,\"close\":true,\"enabled\":true}}},\"aiStage\":{\"agents\":{\"id\":true,\"name\":true,\"canAnswerCalls\":true,\"cannotAnswerReason\":true},\"rotation\":true}}}}"
   },
   {
     "operationId": "getPhoneRouting",
@@ -4534,7 +4534,7 @@
     "orgIdVariable": null,
     "hasAuthorize": false,
     "variableSignature": "",
-    "responseShape": "{\"ringPolicyQuery\":{\"orgDefaultRingPolicy\":{\"id\":true,\"humanStage\":{\"targetKind\":true,\"ringSeconds\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true,\"teamUserIds\":true,\"ringAllTeamMembers\":true,\"areaCodeForwardingMap\":true,\"ownerlessStep\":{\"targetKind\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true},\"schedule\":{\"timezone\":true,\"days\":{\"day\":true,\"open\":true,\"close\":true,\"enabled\":true}}},\"aiStage\":{\"agents\":{\"id\":true,\"name\":true,\"canAnswerCalls\":true,\"cannotAnswerReason\":true},\"rotation\":true}}},\"currentUser\":{\"id\":true,\"organization\":{\"id\":true,\"defaultInboundIntakePolicy\":{\"assigneeUserIds\":true,\"participantUserIds\":true,\"agentAssigneeIds\":true,\"workflowGroupIds\":true,\"tags\":true},\"twilioPhoneNumbers\":{\"id\":true,\"e164Number\":true,\"user\":{\"id\":true,\"firstName\":true,\"lastName\":true},\"ringPolicyId\":true,\"assignmentPolicyId\":true}}}}"
+    "responseShape": "{\"ringPolicyQuery\":{\"orgDefaultRingPolicy\":{\"id\":true,\"humanStage\":{\"targetKind\":true,\"ringSeconds\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true,\"teamUserIds\":true,\"ringAllTeamMembers\":true,\"areaCodeForwardingMap\":true,\"ownerlessStep\":{\"targetKind\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true},\"nextSteps\":{\"targetKind\":true,\"ringSeconds\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true},\"schedule\":{\"timezone\":true,\"days\":{\"day\":true,\"open\":true,\"close\":true,\"enabled\":true}}},\"aiStage\":{\"agents\":{\"id\":true,\"name\":true,\"canAnswerCalls\":true,\"cannotAnswerReason\":true},\"rotation\":true}}},\"currentUser\":{\"id\":true,\"organization\":{\"id\":true,\"defaultInboundIntakePolicy\":{\"assigneeUserIds\":true,\"participantUserIds\":true,\"agentAssigneeIds\":true,\"workflowGroupIds\":true,\"tags\":true},\"twilioPhoneNumbers\":{\"id\":true,\"e164Number\":true,\"user\":{\"id\":true,\"firstName\":true,\"lastName\":true},\"ringPolicyId\":true,\"assignmentPolicyId\":true}}}}"
   },
   {
     "operationId": "getVoiceTrustSummary",
@@ -4625,7 +4625,7 @@
     "orgIdVariable": null,
     "hasAuthorize": false,
     "variableSignature": "policy:RingPolicyInput",
-    "responseShape": "{\"ringPolicyMutation\":{\"setOrgDefaultRingPolicy\":{\"id\":true}}}"
+    "responseShape": "{\"ringPolicyMutation\":{\"setOrgDefaultRingPolicy\":{\"id\":true,\"humanStage\":{\"targetKind\":true,\"ringSeconds\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true,\"teamUserIds\":true,\"ringAllTeamMembers\":true,\"areaCodeForwardingMap\":true,\"ownerlessStep\":{\"targetKind\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true},\"nextSteps\":{\"targetKind\":true,\"ringSeconds\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true},\"schedule\":{\"timezone\":true,\"days\":{\"day\":true,\"open\":true,\"close\":true,\"enabled\":true}}},\"aiStage\":{\"agents\":{\"id\":true,\"name\":true,\"canAnswerCalls\":true,\"cannotAnswerReason\":true},\"rotation\":true}}}}"
   },
   {
     "operationId": "setPhoneLineLabel",
@@ -4651,7 +4651,7 @@
     "orgIdVariable": null,
     "hasAuthorize": true,
     "variableSignature": "phoneLineId:ID!,policy:RingPolicyInput",
-    "responseShape": "{\"ringPolicyMutation\":{\"setPhoneLineRingPolicy\":{\"id\":true}}}"
+    "responseShape": "{\"ringPolicyMutation\":{\"setPhoneLineRingPolicy\":{\"id\":true,\"humanStage\":{\"targetKind\":true,\"ringSeconds\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true,\"teamUserIds\":true,\"ringAllTeamMembers\":true,\"areaCodeForwardingMap\":true,\"ownerlessStep\":{\"targetKind\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true},\"nextSteps\":{\"targetKind\":true,\"ringSeconds\":true,\"externalE164\":true,\"specificUser\":{\"id\":true,\"name\":true},\"phoneLineIds\":true},\"schedule\":{\"timezone\":true,\"days\":{\"day\":true,\"open\":true,\"close\":true,\"enabled\":true}}},\"aiStage\":{\"agents\":{\"id\":true,\"name\":true,\"canAnswerCalls\":true,\"cannotAnswerReason\":true},\"rotation\":true}}}}"
   },
   {
     "operationId": "setPhoneLineRunsOnMetaAds",

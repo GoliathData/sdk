@@ -4,7 +4,7 @@
 
 mutation · domain `phoneNumbers` · requires the WRITE scope
 
-Replace one line's own call routing, shaped as setOrgDefaultRingPolicy's (read it with getPhoneLineRingPolicy first). policy null deletes it and the line follows the org default. Say the new path in plain words.
+Replace one line's own call routing, shaped as setOrgDefaultRingPolicy's (read it with getPhoneLineRingPolicy first): inside a humanStage you send, an omitted schedule, areaCodeForwardingMap, ownerlessStep or nextSteps keeps what is saved and null clears it; leaving out aiStage or humanStage itself removes that stage; the reply is the whole policy now saved. policy null deletes it and the line follows the org default. Say the new path in plain words.
 
 ## Call
 
@@ -35,7 +35,57 @@ The field tree of the exact selection set the gateway executes (leaf → `true`)
 {
   "ringPolicyMutation": {
     "setPhoneLineRingPolicy": {
-      "id": true
+      "id": true,
+      "humanStage": {
+        "targetKind": true,
+        "ringSeconds": true,
+        "externalE164": true,
+        "specificUser": {
+          "id": true,
+          "name": true
+        },
+        "phoneLineIds": true,
+        "teamUserIds": true,
+        "ringAllTeamMembers": true,
+        "areaCodeForwardingMap": true,
+        "ownerlessStep": {
+          "targetKind": true,
+          "externalE164": true,
+          "specificUser": {
+            "id": true,
+            "name": true
+          },
+          "phoneLineIds": true
+        },
+        "nextSteps": {
+          "targetKind": true,
+          "ringSeconds": true,
+          "externalE164": true,
+          "specificUser": {
+            "id": true,
+            "name": true
+          },
+          "phoneLineIds": true
+        },
+        "schedule": {
+          "timezone": true,
+          "days": {
+            "day": true,
+            "open": true,
+            "close": true,
+            "enabled": true
+          }
+        }
+      },
+      "aiStage": {
+        "agents": {
+          "id": true,
+          "name": true,
+          "canAnswerCalls": true,
+          "cannotAnswerReason": true
+        },
+        "rotation": true
+      }
     }
   }
 }
