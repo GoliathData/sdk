@@ -3717,7 +3717,7 @@ export class GoliathClient extends GoliathClientCore {
     filterProperties: (variables?: T.FilterPropertiesQueryVariables, options?: RequestOptions): Promise<T.FilterPropertiesQuery> =>
       this.request('filterProperties', variables, options, { operationType: 'query' }),
     /**
-     * Search properties by (partial) address. Returns address suggestions with the property id (esId) to use in getProperty.
+     * Search properties by (partial) address. Returns address suggestions with the property id (esId) to use in getProperty. `suggested: true` marks a guess offered because nothing matched the address (such as a neighbouring house or another street type): confirm it before using it. On any match, compare the city, ZIP and unit.
      *
      * @remarks Requires the READ scope.
      *

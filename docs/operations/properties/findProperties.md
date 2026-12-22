@@ -4,7 +4,7 @@
 
 query · domain `properties` · requires the READ scope
 
-Search properties by (partial) address. Returns address suggestions with the property id (esId) to use in getProperty.
+Search properties by (partial) address. Returns address suggestions with the property id (esId) to use in getProperty. `suggested: true` marks a guess offered because nothing matched the address (such as a neighbouring house or another street type): confirm it before using it. On any match, compare the city, ZIP and unit.
 
 ## Call
 
@@ -44,7 +44,8 @@ The field tree of the exact selection set the gateway executes (leaf → `true`)
         "state": true,
         "zipCode": true,
         "parcelId": true,
-        "mlsStatus": true
+        "mlsStatus": true,
+        "suggested": true
       },
       "totalCount": true,
       "hasMore": true

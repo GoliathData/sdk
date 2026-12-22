@@ -5548,7 +5548,7 @@
     "orgIdVariable": null,
     "hasAuthorize": false,
     "variableSignature": "addressString:String!,limit:Int=10,offset:Int=0",
-    "responseShape": "{\"property\":{\"autocompleteProperties\":{\"results\":{\"esId\":true,\"fullAddress\":true,\"line1\":true,\"line2\":true,\"city\":true,\"state\":true,\"zipCode\":true,\"parcelId\":true,\"mlsStatus\":true},\"totalCount\":true,\"hasMore\":true}}}"
+    "responseShape": "{\"property\":{\"autocompleteProperties\":{\"results\":{\"esId\":true,\"fullAddress\":true,\"line1\":true,\"line2\":true,\"city\":true,\"state\":true,\"zipCode\":true,\"parcelId\":true,\"mlsStatus\":true,\"suggested\":true},\"totalCount\":true,\"hasMore\":true}}}"
   },
   {
     "operationId": "findPropertiesByMlsId",

@@ -6616,7 +6616,7 @@ export type FindPropertiesQueryVariables = Exact<{
   offset?: InputMaybe<Scalars['Int']['input']>;
 }>;
 
-export type FindPropertiesQuery = { __typename?: 'RootQuery', property?: { __typename?: 'PropertyQuery', autocompleteProperties?: { __typename?: 'PropertyAutocompleteResponse', totalCount: number, hasMore: boolean, results: Array<{ __typename?: 'PropertyAutocompleteSuggestion', esId: string, fullAddress: string, line1: string, line2?: string | null, city: string, state: string, zipCode: string, parcelId?: string | null, mlsStatus?: PropertyMlsStatus | null }> } | null } | null };
+export type FindPropertiesQuery = { __typename?: 'RootQuery', property?: { __typename?: 'PropertyQuery', autocompleteProperties?: { __typename?: 'PropertyAutocompleteResponse', totalCount: number, hasMore: boolean, results: Array<{ __typename?: 'PropertyAutocompleteSuggestion', esId: string, fullAddress: string, line1: string, line2?: string | null, city: string, state: string, zipCode: string, parcelId?: string | null, mlsStatus?: PropertyMlsStatus | null, suggested: boolean }> } | null } | null };
 
 export type CountPropertySignalsQueryVariables = Exact<{
   filterId?: InputMaybe<Scalars['ID']['input']>;
